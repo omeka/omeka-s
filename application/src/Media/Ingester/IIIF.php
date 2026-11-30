@@ -148,26 +148,30 @@ class IIIF implements IngesterInterface
     //This check comes from Open Seadragon's own validation check
     public function validate($IIIFData)
     {
-        if (isset($IIIFData['protocol']) && $IIIFData['protocol'] == 'http://iiif.io/api/image') {
-            // Version 2.0 or version 3.0.
-            return true;
-        } elseif (isset($IIIFData['@context']) && (
-            // Version 1.1
-            $IIIFData['@context'] == "http://library.stanford.edu/iiif/image-api/1.1/context.json" ||
-            $IIIFData['@context'] == "http://iiif.io/api/image/1/context.json")) {
-            // N.B. the iiif.io context is wrong, but where the representation lives so likely to be used
-            return true;
-        } elseif (isset($IIIFData['profile']) &&
-            // Version 1.0
-            str_starts_with($IIIFData['profile'][0], 'http://library.stanford.edu/iiif/image-api/compliance.html')) {
-            return true;
-        } elseif (isset($IIIFData['identifier']) && $IIIFData['width'] && $IIIFData['height']) {
-            return true;
-        } elseif (isset($IIIFData['documentElement']) &&
-            "info" == $IIIFData['documentElement']['tagName'] &&
-            "http://library.stanford.edu/iiif/image-api/ns/" ==
-                $IIIFData['documentElement']['namespaceURI']) {
+        // Version 2.0+.
+        $protocol = $IIIFData['protocol'] ?? null;
+        if ($protocol === 'http://iiif.io/api/image') {
             return true;
         }
+
+        // Version 1.1
+        $context = $IIIFData['@context'] ?? null;
+        if (
+            $context === 'http://library.stanford.edu/iiif/image-api/1.1/context.json'
+            || $context === 'http://iiif.io/api/image/1/context.json'
+        ) {
+            return true;
+        }
+
+        // Version 1.0
+        $profile = $IIIFData['profile'] ?? null;
+        if (str_starts_with($profile, 'http://library.stanford.edu/iiif/image-api/compliance.html')) {
+            return true;
+        }
+        if (!empty($IIIFData['identifier']) && !empty($IIIFData['width']) && !empty($IIIFData['height'])) {
+            return true;
+        }
+
+        return false;
     }
 }

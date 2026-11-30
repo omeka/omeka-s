@@ -159,7 +159,7 @@ class IIIF implements IngesterInterface
             return true;
         } elseif (isset($IIIFData['profile']) &&
             // Version 1.0
-            $IIIFData['profile'][0]("http://library.stanford.edu/iiif/image-api/compliance.html") === 0) {
+            str_starts_with($IIIFData['profile'][0], 'http://library.stanford.edu/iiif/image-api/compliance.html')) {
             return true;
         } elseif (isset($IIIFData['identifier']) && $IIIFData['width'] && $IIIFData['height']) {
             return true;

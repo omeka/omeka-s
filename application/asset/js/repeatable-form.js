@@ -1,16 +1,4 @@
 $(document).ready(function () {
-    const serializeRows = function ($container) {
-        const rows = [];
-        $container.find('.repeatable-rows > li').each(function () {
-            const row = {};
-            $(this).find('[data-field-name]').each(function () {
-                row[$(this).data('fieldName')] = $(this).val();
-            });
-            rows.push(row);
-        });
-        $container.find('input[type="hidden"]').val(JSON.stringify(rows));
-    };
-
     const updateButtons = function ($container) {
         const minRows = $container.data('minRows') || 0;
         const maxRows = $container.data('maxRows') || null;
@@ -33,9 +21,23 @@ $(document).ready(function () {
 
     $('#content').on('click', '.repeatable-add', function () {
         const $container = $(this).closest('.repeatable-form-element');
-        // template.content is a DocumentFragment, which jQuery cannot clone — importNode is required.
+        const index = $container.data('nextIndex');
+        $container.data('nextIndex', index + 1);
+        // template.content is a DocumentFragment, which jQuery cannot clone, so importNode is required.
         const template = $container.find('template.repeatable-row-template')[0];
-        $container.find('.repeatable-rows').append(document.importNode(template.content, true));
+        const row = document.importNode(template.content, true);
+        // Name new rows after the hidden input's current name, since a surrounding
+        // script may have renamed live inputs but can't reach the template. For
+        // example, o:block[__blockIndex__][o:data][hero][__rowIndex__][image]
+        // becomes o:block[4][o:data][hero][2][image].
+        // Row numbers only need to be unique; the server reads rows in page order.
+        const renderedName = $container.attr('data-name');
+        const currentName = $container.children('input[type="hidden"]').attr('name');
+        row.querySelectorAll('[name]').forEach(function (input) {
+            const fieldPart = input.name.slice(renderedName.length).replace('[__rowIndex__]', '[' + index + ']');
+            input.name = currentName + fieldPart;
+        });
+        $container.find('.repeatable-rows').append(row);
         updateButtons($container);
     });
 
@@ -43,12 +45,5 @@ $(document).ready(function () {
         const $container = $(this).closest('.repeatable-form-element');
         $(this).closest('li').remove();
         updateButtons($container);
-    });
-
-    // Serialize all repeatable elements immediately before submit.
-    $('#content').on('submit', 'form', function () {
-        $(this).find('.repeatable-form-element').each(function () {
-            serializeRows($(this));
-        });
     });
 });

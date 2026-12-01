@@ -1,5 +1,5 @@
 <?php
-$dataTypeName = (strpos('resource', $dataType->getName()) !== false) ? 'resource' : $dataType->getName();
+$dataTypeName = (str_contains('resource', $dataType->getName())) ? 'resource' : $dataType->getName();
 ?>
 <fieldset class="value-annotation inputs">
     <legend class="value-annotation-heading"></legend>

@@ -224,7 +224,7 @@ class SearchFilters extends AbstractHelper
                         if (is_int($ids)) {
                             $ids = [(string) $ids];
                         } elseif (is_string($ids)) {
-                            $ids = strpos($ids, ',') === false ? [$ids] : explode(',', $ids);
+                            $ids = !str_contains($ids, ',') ? [$ids] : explode(',', $ids);
                         } elseif (is_array($ids)) {
                             $ids = array_map('strval', $ids);
                         } else {

@@ -10,7 +10,7 @@ class ProxyAutoloader
         $proxyNamespace = ltrim($proxyNamespace, '\\');
 
         $autoloader = function ($className) use ($proxyDirs, $proxyNamespace) {
-            if (0 === strpos($className, $proxyNamespace)) {
+            if (str_starts_with($className, $proxyNamespace)) {
                 foreach ($proxyDirs as $proxyDir) {
                     $file = Autoloader::resolveFile($proxyDir, $proxyNamespace, $className);
 

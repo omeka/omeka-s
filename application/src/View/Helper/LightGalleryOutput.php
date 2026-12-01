@@ -35,7 +35,7 @@ class LightGalleryOutput extends AbstractHelper
             }
 
             $mediaType = $media->mediaType();
-            if (null !== $mediaType && strpos($mediaType, 'video') !== false) {
+            if (null !== $mediaType && str_contains($mediaType, 'video')) {
                 $videoSrcObject = [
                     'source' => [
                         [

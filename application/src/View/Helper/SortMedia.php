@@ -16,14 +16,14 @@ class SortMedia extends AbstractHelper
         foreach ($files as $media) {
             $mediaType = $media->mediaType();
             $mediaRenderer = $media->renderer();
-            if (in_array($mediaType, $whitelist) || (strpos($mediaRenderer, 'youtube') !== false)) {
+            if (in_array($mediaType, $whitelist) || (str_contains($mediaRenderer, 'youtube'))) {
                 $sortedMedia['lightMedia'][$mediaCount]['media'] = $media;
-                if (null !== $mediaType && strpos($mediaType, 'video') !== false) {
+                if (null !== $mediaType && str_contains($mediaType, 'video')) {
                     $html5videos[$mediaCount] = pathinfo($media->source(), PATHINFO_FILENAME);
                     $sortedMedia['lightMedia'][$mediaCount]['tracks'] = [];
                 }
                 $mediaCount++;
-            } elseif (strpos($mediaType ?? '', 'image/') === 0 && $media->hasThumbnails()) {
+            } elseif (str_starts_with($mediaType ?? '', 'image/') && $media->hasThumbnails()) {
                 $sortedMedia['lightMedia'][$mediaCount]['media'] = $media;
                 $sortedMedia['lightMedia'][$mediaCount]['forceThumbnail'] = true;
                 $mediaCount++;

@@ -26,7 +26,7 @@ trait PsrInterpolateTrait
             return $message;
         }
 
-        if (strpos($message, '{') === false) {
+        if (!str_contains($message, '{')) {
             return $message;
         }
 

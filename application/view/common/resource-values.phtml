@@ -47,7 +47,7 @@ foreach ($values as $term => $propertyData):
         $valueLang = $value->lang();
         $valueAnnotation = $value->valueAnnotation();
         $class = ['value'];
-        if ('resource' == $valueType || strpos($valueType, 'resource') !== false) {
+        if ('resource' == $valueType || str_contains($valueType, 'resource')) {
             $class[] = 'resource';
             $class[] = $escape($value->valueResource()->resourceName());
         } elseif ('uri' == $valueType) {

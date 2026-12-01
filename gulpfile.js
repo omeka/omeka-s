@@ -14,7 +14,7 @@ const zip = require('gulp-zip');
 
 const fs = require('fs/promises');
 const {createWriteStream} = require('fs');
-const {glob} = require('glob');
+const {glob} = require('tinyglobby');
 const tmp = require('tmp');
 tmp.setGracefulCleanup();
 
@@ -136,7 +136,7 @@ function cssToSass(dir) {
 }
 
 async function i18nXgettext(dir, ignore) {
-    const files = await glob('**/*.{php,phtml}', {ignore: ignore, cwd: dir, nodir: true});
+    const files = await glob('**/*.{php,phtml}', {ignore: ignore, cwd: dir});
     files.sort();
     const {path} = await tmpFile({postfix: 'xgettext.pot'});
     const args = ['--language=php', '--from-code=utf-8', '--keyword=translate', '-o', path];

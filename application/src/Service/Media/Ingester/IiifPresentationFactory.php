@@ -3,7 +3,7 @@ namespace Omeka\Service\Media\Ingester;
 
 use Omeka\Media\Ingester\IiifPresentation;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 class IiifPresentationFactory implements FactoryInterface
 {

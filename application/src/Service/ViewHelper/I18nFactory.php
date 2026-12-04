@@ -4,7 +4,7 @@ namespace Omeka\Service\ViewHelper;
 
 use Omeka\View\Helper\I18n;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 /**
  * Service factory for the i18n view helper.

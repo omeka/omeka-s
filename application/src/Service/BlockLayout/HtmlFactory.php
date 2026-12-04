@@ -1,7 +1,7 @@
 <?php
 namespace Omeka\Service\BlockLayout;
 
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 use Omeka\Site\BlockLayout\Html;
 use Laminas\ServiceManager\Factory\FactoryInterface;
 

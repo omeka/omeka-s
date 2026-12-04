@@ -3,7 +3,7 @@ namespace Omeka\Service\File;
 
 use Omeka\File\Validator;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 class ValidatorFactory implements FactoryInterface
 {

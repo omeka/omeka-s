@@ -1,7 +1,7 @@
 <?php
 namespace Omeka\Service;
 
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 use Laminas\Permissions\Acl\Assertion\AssertionAggregate;
 use Laminas\ServiceManager\Factory\FactoryInterface;
 use Omeka\Permissions\Acl;

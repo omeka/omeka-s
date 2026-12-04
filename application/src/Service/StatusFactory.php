@@ -3,7 +3,7 @@ namespace Omeka\Service;
 
 use Omeka\Mvc\Status;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 /**
  * Status object factory.

@@ -4,7 +4,7 @@ namespace Omeka\Service\ViewHelper;
 
 use Omeka\View\Helper\Trigger;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 /**
  * Service factory for the trigger view helper.

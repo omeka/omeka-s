@@ -1,7 +1,7 @@
 <?php
 namespace Omeka\Form\Initializer;
 
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 use Laminas\Form\Form;
 use Laminas\ServiceManager\Initializer\InitializerInterface;
 use Laminas\Validator\Csrf as CsrfValidator;

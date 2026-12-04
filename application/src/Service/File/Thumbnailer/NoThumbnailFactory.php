@@ -1,7 +1,7 @@
 <?php
 namespace Omeka\Service\File\Thumbnailer;
 
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 use Omeka\File\Thumbnailer\NoThumbnail;
 use Laminas\ServiceManager\Factory\FactoryInterface;
 

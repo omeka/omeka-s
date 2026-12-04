@@ -4,7 +4,7 @@ namespace Omeka\Service\ViewHelper;
 
 use Omeka\View\Helper\Browse;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 class BrowseFactory implements FactoryInterface
 {

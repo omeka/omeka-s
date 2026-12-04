@@ -3,7 +3,7 @@ namespace Omeka\Service\Captcha;
 
 use Omeka\Captcha\RecaptchaV2;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 class RecaptchaV2Factory implements FactoryInterface
 {

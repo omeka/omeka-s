@@ -3,7 +3,7 @@ namespace Omeka\Service\Form\Element;
 
 use Omeka\Form\Element\ResourceSelect;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 class ResourceSelectFactory implements FactoryInterface
 {

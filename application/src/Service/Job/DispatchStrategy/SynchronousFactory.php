@@ -3,7 +3,7 @@ namespace Omeka\Service\Job\DispatchStrategy;
 
 use Omeka\Job\DispatchStrategy\Synchronous;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 class SynchronousFactory implements FactoryInterface
 {

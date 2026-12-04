@@ -3,7 +3,7 @@ namespace Omeka\Service;
 
 use Omeka\Api\Adapter\Manager as AdapterManager;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 /**
  * API adapter manager factory.

@@ -1,7 +1,7 @@
 <?php
 namespace Omeka\Service\Delegator;
 
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 use Laminas\ServiceManager\Factory\DelegatorFactoryInterface;
 
 class FormSelectDelegatorFactory implements DelegatorFactoryInterface

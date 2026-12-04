@@ -20,7 +20,7 @@ class ResourceReferenceTest extends TestCase
             ->method('getId')
             ->will($this->returnValue($this->id));
 
-        $this->viewHelperManager = $this->createMock('Interop\Container\ContainerInterface');
+        $this->viewHelperManager = $this->createMock('Psr\Container\ContainerInterface');
         $this->adapter = $this->createMock('Omeka\Api\Adapter\AbstractAdapter');
         $this->adapter->expects($this->once())
             ->method('getServiceLocator')

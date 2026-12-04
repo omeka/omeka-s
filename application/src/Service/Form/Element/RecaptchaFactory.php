@@ -4,7 +4,7 @@ namespace Omeka\Service\Form\Element;
 use Omeka\Form\Element\Recaptcha;
 use Laminas\Http\PhpEnvironment\RemoteAddress;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 /**
  * @deprecated Use Omeka\Form\Element\Captcha.

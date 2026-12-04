@@ -3,7 +3,7 @@ namespace Omeka\Service\ColumnType;
 
 use Omeka\ColumnType\Manager;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 class ManagerFactory implements FactoryInterface
 {

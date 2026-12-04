@@ -3,7 +3,7 @@ namespace Omeka\Service\Settings;
 
 use Omeka\Settings\SiteSettings;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 class SiteSettingsFactory implements FactoryInterface
 {

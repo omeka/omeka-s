@@ -3,7 +3,7 @@ namespace Omeka\Service\File\Store;
 
 use Omeka\File\Store\Local;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 /**
  * Service factory for the Local file store.

@@ -3,7 +3,7 @@ namespace Omeka\Service;
 
 use Omeka\Site\BlockLayout\Manager;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 class BlockLayoutManagerFactory implements FactoryInterface
 {

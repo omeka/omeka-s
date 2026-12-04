@@ -3,7 +3,7 @@ namespace Omeka\Service\Job\DispatchStrategy;
 
 use Omeka\Job\DispatchStrategy\PhpCli;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 class PhpCliFactory implements FactoryInterface
 {

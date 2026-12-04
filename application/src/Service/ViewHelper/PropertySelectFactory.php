@@ -3,7 +3,7 @@ namespace Omeka\Service\ViewHelper;
 
 use Omeka\View\Helper\PropertySelect;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 class PropertySelectFactory implements FactoryInterface
 {

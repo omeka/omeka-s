@@ -1,7 +1,7 @@
 <?php
 namespace Omeka\Service;
 
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 use Omeka\Site\Navigation\Translator;
 use Laminas\ServiceManager\Factory\FactoryInterface;
 

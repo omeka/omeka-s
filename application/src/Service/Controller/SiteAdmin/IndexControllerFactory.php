@@ -1,7 +1,7 @@
 <?php
 namespace Omeka\Service\Controller\SiteAdmin;
 
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 use Omeka\Controller\SiteAdmin\IndexController;
 use Laminas\ServiceManager\Factory\FactoryInterface;
 

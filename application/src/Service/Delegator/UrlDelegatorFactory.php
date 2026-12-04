@@ -2,7 +2,7 @@
 namespace Omeka\Service\Delegator;
 
 use Laminas\ServiceManager\Factory\DelegatorFactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 use Omeka\View\Helper\Url;
 
 class UrlDelegatorFactory implements DelegatorFactoryInterface

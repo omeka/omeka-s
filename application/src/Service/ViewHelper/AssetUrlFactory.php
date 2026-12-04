@@ -5,7 +5,7 @@ namespace Omeka\Service\ViewHelper;
 use Omeka\Module\Manager as ModuleManager;
 use Omeka\View\Helper\AssetUrl;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 /**
  * Service factory for the assetUrl view helper.

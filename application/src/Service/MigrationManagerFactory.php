@@ -3,7 +3,7 @@ namespace Omeka\Service;
 
 use Omeka\Db\Migration\Manager as MigrationManager;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 /**
  * Migration manager factory.

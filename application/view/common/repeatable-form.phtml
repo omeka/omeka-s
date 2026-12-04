@@ -1,0 +1,67 @@
+<?php
+$rows = $element->getValue();
+$sortable = $element->isSortable();
+$minRows = $element->getMinRows();
+$maxRows = $element->getMaxRows();
+while (count($rows) < $minRows) {
+    $rows[] = [];
+}
+$rowCount = count($rows);
+
+$this->headLink()->appendStylesheet($this->assetUrl('css/repeatable-form.css', 'Omeka'));
+$this->headScript()->appendFile($this->assetUrl('js/repeatable-form.js', 'Omeka'));
+if ($sortable) {
+    $this->headScript()->appendFile($this->assetUrl('vendor/sortablejs/Sortable.min.js', 'Omeka'));
+}
+?>
+<div class="repeatable-form-element"
+     data-min-rows="<?php echo $this->escapeHtmlAttr($minRows); ?>"
+     data-max-rows="<?php echo $this->escapeHtmlAttr($maxRows ?? ''); ?>"
+     data-name="<?php echo $this->escapeHtmlAttr($element->getName()); ?>"
+     data-next-index="<?php echo $this->escapeHtmlAttr($rowCount); ?>"
+     <?php echo $sortable ? 'data-sortable' : ''; ?>>
+    <?php
+    // Posts the element even with no rows; posted rows replace this value.
+    // The JS also takes new rows' names from this input.
+    ?>
+    <input type="hidden" name="<?php echo $this->escapeHtmlAttr($element->getName()); ?>" value="">
+    <ul class="repeatable-rows">
+        <?php foreach ($rows as $index => $row): ?>
+        <li>
+            <?php if ($sortable): ?>
+            <span class="sortable-handle" aria-hidden="true"></span>
+            <?php endif; ?>
+            <div class="repeatable-fields">
+                <?php foreach ($element->getRowElements($index, $row) as $fieldElement): ?>
+                <?php echo $this->partial('common/repeatable-form-field', ['fieldElement' => $fieldElement]); ?>
+                <?php endforeach; ?>
+            </div>
+            <button type="button" class="repeatable-remove o-icon-delete"
+                    aria-label="<?php echo $this->translate('Remove'); ?>"
+                    title="<?php echo $this->translate('Remove'); ?>"
+                    <?php echo $rowCount === $minRows ? 'disabled' : ''; ?>></button>
+        </li>
+        <?php endforeach; ?>
+    </ul>
+    <template class="repeatable-row-template">
+        <li>
+            <?php if ($sortable): ?>
+            <span class="sortable-handle" aria-hidden="true"></span>
+            <?php endif; ?>
+            <div class="repeatable-fields">
+                <?php foreach ($element->getRowElements('__rowIndex__') as $fieldElement): ?>
+                <?php echo $this->partial('common/repeatable-form-field', ['fieldElement' => $fieldElement]); ?>
+                <?php endforeach; ?>
+            </div>
+            <button type="button" class="repeatable-remove o-icon-delete"
+                    aria-label="<?php echo $this->translate('Remove'); ?>"
+                    title="<?php echo $this->translate('Remove'); ?>"></button>
+        </li>
+    </template>
+    <button type="button" class="repeatable-add o-icon-add"
+            aria-label="<?php echo $this->translate('Add'); ?>"
+            title="<?php echo $this->translate('Add'); ?>"
+            <?php echo $maxRows !== null && $rowCount === $maxRows ? 'disabled' : ''; ?>>
+        <?php echo $this->translate('Add'); ?>
+    </button>
+</div>

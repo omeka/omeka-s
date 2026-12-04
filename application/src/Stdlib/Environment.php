@@ -100,7 +100,7 @@ class Environment
             // client handshake, which is what you get if you ask PDO for the server
             // version. The VERSION() function doesn't include that junk.
             $mysqlVersion = $connection->fetchColumn('SELECT VERSION()');
-            if (strpos($mysqlVersion, 'MariaDB') === false) {
+            if (!str_contains($mysqlVersion, 'MariaDB')) {
                 if (!version_compare($mysqlVersion, self::MYSQL_MINIMUM_VERSION, '>=')) {
                     $this->errorMessages[] = new Message(
                         'The installed MySQL version (%1$s) is too low. Omeka requires at least version %2$s.', // @translate

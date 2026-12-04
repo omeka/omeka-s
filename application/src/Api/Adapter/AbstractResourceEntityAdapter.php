@@ -532,7 +532,7 @@ abstract class AbstractResourceEntityAdapter extends AbstractEntityAdapter imple
         }
         // Filter by property and resource template property.
         if ($propertyId) {
-            if (false !== strpos($propertyId, '-')) {
+            if (str_contains($propertyId, '-')) {
                 $propertyIds = explode('-', $propertyId);
                 $propertyId = $propertyIds[0];
                 $resourceTemplatePropertyIds = array_map('intval', explode(',', $propertyIds[1]));

@@ -587,7 +587,7 @@ abstract class AbstractResourceEntityRepresentation extends AbstractEntityRepres
 
         $resourceType = $adapter->getResourceName();
         $propertyId = null;
-        if ($resourceProperty && false !== strpos($resourceProperty, ':')) {
+        if ($resourceProperty && str_contains($resourceProperty, ':')) {
             // Derive the resource type and property ID from $resourceProperty.
             [$resourceType, $propertyId] = explode(':', $resourceProperty);
         }

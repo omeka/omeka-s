@@ -150,7 +150,7 @@ class SocketNoPrivate extends Socket
             // SocketNoPrivate: pin to the resolved IP if one exists for this host
             if ($hasResolvedHost) {
                 $maybePinnedHost = $this->resolvedHosts[$host];
-                if (strpos($maybePinnedHost, ':') !== false) {
+                if (str_contains($maybePinnedHost, ':')) {
                     $maybePinnedHost = "[$maybePinnedHost]";
                 }
             } else {

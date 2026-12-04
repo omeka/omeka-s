@@ -128,7 +128,7 @@ abstract class AbstractEntityAdapter extends AbstractAdapter implements EntityAd
                 $ids = [(string) $ids];
             } elseif (is_string($ids)) {
                 // Account for comma-delimited IDs.
-                $ids = false === strpos($ids, ',') ? [$ids] : explode(',', $ids);
+                $ids = !str_contains($ids, ',') ? [$ids] : explode(',', $ids);
             } elseif (is_array($ids)) {
                 $ids = array_map('strval', $ids);
             } else {

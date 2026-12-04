@@ -90,7 +90,7 @@ class ArrayTextarea extends Textarea implements InputProviderInterface
     {
         $result = [];
         foreach ($this->stringToList($string) as $keyValue) {
-            if (strpos($keyValue, $this->keyValueSeparator) === false) {
+            if (!str_contains($keyValue, $this->keyValueSeparator)) {
                 $result[trim($keyValue)] = '';
             } else {
                 [$key, $value] = array_map('trim', explode($this->keyValueSeparator, $keyValue, 2));

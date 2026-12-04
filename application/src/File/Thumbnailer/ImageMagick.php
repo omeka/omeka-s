@@ -46,7 +46,7 @@ class ImageMagick extends AbstractThumbnailer
     {
         $mediaType = $this->sourceFile->getMediaType();
         $origPath = sprintf('%s[%s]', $this->source, $this->getOption('page', 0));
-        if (strpos($mediaType, 'video/') === 0) {
+        if (str_starts_with($mediaType, 'video/')) {
             $origPath = 'mp4:' . $origPath;
         }
 

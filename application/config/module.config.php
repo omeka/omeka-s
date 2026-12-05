@@ -33,7 +33,7 @@ return [
         ],
     ],
     'assets' => [
-        'use_externals' => true,
+        'use_externals' => false,
         'externals' => [
             'Omeka' => [
                 'vendor/jquery/jquery.min.js' => 'https://code.jquery.com/jquery-3.7.1.min.js',

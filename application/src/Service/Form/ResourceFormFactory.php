@@ -3,7 +3,7 @@ namespace Omeka\Service\Form;
 
 use Omeka\Form\ResourceForm;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 class ResourceFormFactory implements FactoryInterface
 {

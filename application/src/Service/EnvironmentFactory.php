@@ -3,7 +3,7 @@ namespace Omeka\Service;
 
 use Omeka\Stdlib\Environment;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 class EnvironmentFactory implements FactoryInterface
 {

@@ -1,7 +1,7 @@
 <?php
 namespace Omeka\Service\ControllerPlugin;
 
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 use Omeka\Mvc\Controller\Plugin\UserIsAllowed;
 use Laminas\ServiceManager\Factory\FactoryInterface;
 

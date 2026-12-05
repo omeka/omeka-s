@@ -8,7 +8,7 @@ use Omeka\Module as CoreModule;
 use Omeka\Site\Theme\Manager as ThemeManager;
 use Laminas\Config\Reader\Ini as IniReader;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 class ThemeManagerFactory implements FactoryInterface
 {

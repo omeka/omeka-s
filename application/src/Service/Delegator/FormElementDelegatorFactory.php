@@ -1,7 +1,7 @@
 <?php
 namespace Omeka\Service\Delegator;
 
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 use Laminas\ServiceManager\Factory\DelegatorFactoryInterface;
 
 /**
@@ -24,6 +24,7 @@ class FormElementDelegatorFactory implements DelegatorFactoryInterface
         $formElement->addClass('Omeka\Form\Element\Columns', 'formColumns');
         $formElement->addClass('Omeka\Form\Element\BrowseDefaults', 'formBrowseDefaults');
         $formElement->addClass('Omeka\Form\Element\SelectSortInterface', 'formSelectSort');
+        $formElement->addClass('Omeka\Form\Element\Repeatable', 'formRepeatable');
         return $formElement;
     }
 }

@@ -1,7 +1,7 @@
 <?php
 namespace Omeka\Service\Delegator;
 
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 use Omeka\I18n\Translator;
 use Laminas\I18n\Translator\Loader;
 use Laminas\ServiceManager\Factory\DelegatorFactoryInterface;

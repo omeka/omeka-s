@@ -4,7 +4,7 @@ namespace Omeka\Service\ViewHelper;
 
 use Laminas\View\Helper\ServerUrl;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 /**
  * Service factory for the serverUrl view helper.

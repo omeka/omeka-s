@@ -3,7 +3,7 @@ namespace Omeka\Service\Job;
 
 use Omeka\Job\Dispatcher;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 class DispatcherFactory implements FactoryInterface
 {

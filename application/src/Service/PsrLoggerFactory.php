@@ -3,7 +3,7 @@ namespace Omeka\Service;
 
 use Laminas\Log\PsrLoggerAdapter;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 /**
  * PSR-3 Logger factory.

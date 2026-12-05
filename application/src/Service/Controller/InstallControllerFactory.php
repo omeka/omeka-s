@@ -1,7 +1,7 @@
 <?php
 namespace Omeka\Service\Controller;
 
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 use Omeka\Controller\InstallController;
 use Laminas\ServiceManager\Factory\FactoryInterface;
 

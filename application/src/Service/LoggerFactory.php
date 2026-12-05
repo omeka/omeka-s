@@ -8,7 +8,7 @@ use Laminas\Log\Writer\Noop;
 use Laminas\Log\Writer\Stream;
 use Laminas\Log\Filter\Priority;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 use Omeka\Log\Processor\PsrPlaceholder;
 
 /**

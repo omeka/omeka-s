@@ -2,7 +2,7 @@
 namespace Omeka\Service;
 
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 class MediaTypeMapFactory implements FactoryInterface
 {

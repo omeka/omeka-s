@@ -1,7 +1,7 @@
 <?php
 namespace Omeka\Service\ViewHelper;
 
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 use Omeka\View\Helper\Config;
 use Laminas\ServiceManager\Factory\FactoryInterface;
 

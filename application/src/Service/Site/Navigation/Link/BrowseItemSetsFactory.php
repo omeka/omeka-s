@@ -3,7 +3,7 @@ namespace Omeka\Service\Site\Navigation\Link;
 
 use Omeka\Site\Navigation\Link\BrowseItemSets;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 class BrowseItemSetsFactory implements FactoryInterface
 {

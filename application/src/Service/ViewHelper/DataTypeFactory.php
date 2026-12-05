@@ -5,7 +5,7 @@ namespace Omeka\Service\ViewHelper;
 use Omeka\View\Helper\DataType;
 use Laminas\EventManager\Event;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 /**
  * Service factory for the dataType view helper.

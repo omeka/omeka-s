@@ -4,7 +4,7 @@ namespace Omeka\Service;
 
 use Omeka\View\Strategy\ApiJsonStrategy;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 /**
  * Service factory for the API JSON view strategy.

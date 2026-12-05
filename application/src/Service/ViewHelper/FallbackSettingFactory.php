@@ -4,7 +4,7 @@ namespace Omeka\Service\ViewHelper;
 
 use Omeka\View\Helper\FallbackSetting;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 class FallbackSettingFactory implements FactoryInterface
 {

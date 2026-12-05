@@ -33,7 +33,7 @@ return [
         ],
     ],
     'assets' => [
-        'use_externals' => true,
+        'use_externals' => false,
         'externals' => [
             'Omeka' => [
                 'vendor/jquery/jquery.min.js' => 'https://code.jquery.com/jquery-3.7.1.min.js',
@@ -462,6 +462,7 @@ return [
             'iiifViewer' => View\Helper\IiifViewer::class,
             'currentSite' => View\Helper\CurrentSite::class,
             'formSelectSort' => Form\View\Helper\FormSelectSort::class,
+            'formRepeatable' => Form\View\Helper\FormRepeatable::class,
         ],
         'factories' => [
             'api' => Service\ViewHelper\ApiFactory::class,

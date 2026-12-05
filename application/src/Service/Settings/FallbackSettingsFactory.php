@@ -3,7 +3,7 @@ namespace Omeka\Service\Settings;
 
 use Omeka\Settings\FallbackSettings;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 class FallbackSettingsFactory implements FactoryInterface
 {

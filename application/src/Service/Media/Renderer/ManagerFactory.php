@@ -3,7 +3,7 @@ namespace Omeka\Service\Media\Renderer;
 
 use Omeka\Media\Renderer\Manager;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 class ManagerFactory implements FactoryInterface
 {

@@ -3,7 +3,7 @@ namespace Omeka\Service;
 
 use Omeka\DataType\Manager;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 class DataTypeManagerFactory implements FactoryInterface
 {

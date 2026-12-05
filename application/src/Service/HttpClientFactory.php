@@ -3,7 +3,7 @@ namespace Omeka\Service;
 
 use Laminas\Http\Client;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 class HttpClientFactory implements FactoryInterface
 {

@@ -3,7 +3,7 @@ namespace Omeka\Service;
 
 use Omeka\Stdlib\Cli;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 use Omeka\Service\Exception\RuntimeException;
 
 class CliFactory implements FactoryInterface

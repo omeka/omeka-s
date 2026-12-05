@@ -1,7 +1,7 @@
 <?php
 namespace Omeka\Service\Form\Element;
 
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 use Laminas\Form\Element\Select;
 use Laminas\ServiceManager\Factory\FactoryInterface;
 

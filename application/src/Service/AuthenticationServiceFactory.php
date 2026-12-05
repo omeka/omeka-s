@@ -9,7 +9,7 @@ use Laminas\Authentication\Adapter\Callback;
 use Laminas\Authentication\Storage\NonPersistent;
 use Laminas\Authentication\Storage\Session;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 /**
  * Authentication service factory.

@@ -4,7 +4,7 @@ namespace Omeka\Service;
 use Omeka\Stdlib\Mailer;
 use Laminas\Mail\Transport\Factory as TransportFactory;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 class MailerFactory implements FactoryInterface
 {

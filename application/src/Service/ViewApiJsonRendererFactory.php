@@ -4,7 +4,7 @@ namespace Omeka\Service;
 
 use Omeka\View\Renderer\ApiJsonRenderer;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 class ViewApiJsonRendererFactory implements FactoryInterface
 {

@@ -3,7 +3,7 @@ namespace Omeka\Service\Captcha;
 
 use Omeka\Captcha\Turnstile;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 class TurnstileFactory implements FactoryInterface
 {

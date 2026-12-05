@@ -3,7 +3,7 @@ namespace Omeka\Service\Media\FileRenderer;
 
 use Omeka\Media\FileRenderer\Manager;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 /**
  * File renderer manager factory.

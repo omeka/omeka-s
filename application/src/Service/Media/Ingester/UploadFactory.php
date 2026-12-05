@@ -3,7 +3,7 @@ namespace Omeka\Service\Media\Ingester;
 
 use Omeka\Media\Ingester\Upload;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 class UploadFactory implements FactoryInterface
 {

@@ -3,7 +3,7 @@ namespace Omeka\Service;
 
 use Omeka\Api\Manager;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 class ApiManagerFactory implements FactoryInterface
 {

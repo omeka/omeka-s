@@ -3,7 +3,7 @@ namespace Omeka\Service\ViewHelper;
 
 use Omeka\View\Helper\ResourceTemplateSelect;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 class ResourceTemplateSelectFactory implements FactoryInterface
 {

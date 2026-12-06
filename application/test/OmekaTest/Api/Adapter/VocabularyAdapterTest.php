@@ -50,12 +50,119 @@ class VocabularyAdapterTest extends DbTestCase
         $this->fail('The vocabulary was created');
     }
 
+    /**
+     * Create a vocabulary.
+     *
+     * @param array $data
+     * @return \Omeka\Api\Representation\VocabularyRepresentation
+     */
+    protected function create(array $data = [])
+    {
+        return $this->services->get('Omeka\ApiManager')->create('vocabularies', $data + [
+            'o:namespace_uri' => 'http://example.org/options#',
+            'o:prefix' => 'options',
+            'o:label' => 'Options',
+        ])->getContent();
+    }
+
+    public function testImportOptionsAreTheImportersReadingOptions()
+    {
+        $vocabulary = $this->create(['o:import_options' => [
+            'lang' => 'fr',
+            'file' => '/tmp/vocabulary.ttl',
+            'comment_property' => 'skos:definition|rdfs:comment',
+            'label_property' => null,
+            'format' => 'turtle',
+        ]]);
+        // The import options only, in the order given.
+        $this->assertSame([
+            'lang' => 'fr',
+            'comment_property' => 'skos:definition|rdfs:comment',
+            'label_property' => null,
+            'format' => 'turtle',
+        ], $vocabulary->importOptions());
+        // They're in the JSON-LD, as the API takes them.
+        $this->assertSame($vocabulary->importOptions(), $vocabulary->jsonSerialize()['o:import_options']);
+
+        // An update that doesn't mention them keeps them.
+        $vocabulary = $this->services->get('Omeka\ApiManager')->update('vocabularies', $vocabulary->id(), [
+            'o:label' => 'Renamed',
+        ], [], ['isPartial' => true])->getContent();
+        $this->assertSame('fr', $vocabulary->importOptions()['lang']);
+    }
+
+    public function testSortByOwnerName()
+    {
+        // Omeka's own have no owner, so the admin's comes last going up
+        // and first going down.
+        $vocabulary = $this->create();
+        $api = $this->services->get('Omeka\ApiManager');
+        $ids = function ($order) use ($api) {
+            return $api->search('vocabularies', ['sort_by' => 'owner_name', 'sort_order' => $order], ['returnScalar' => 'id'])->getContent();
+        };
+        $ascending = $ids('asc');
+        $descending = $ids('desc');
+        $this->assertSame($vocabulary->id(), (int) end($ascending));
+        $this->assertSame($vocabulary->id(), (int) reset($descending));
+    }
+
+    public function testVocabularyWithoutImportOptions()
+    {
+        $this->assertNull($this->create()->importOptions());
+        $this->assertNull($this->create([
+            'o:namespace_uri' => 'http://example.org/none#',
+            'o:prefix' => 'none',
+            'o:import_options' => ['file' => '/tmp/vocabulary.ttl'],
+        ])->importOptions());
+    }
+
+    public function testImportOptionsNotInAListAreReportedUnderTheirField()
+    {
+        $this->assertSame(['o:import_options'], $this->errorFields(['o:import_options' => 'fr']));
+    }
+
     public function testTermsNotInAListAreReportedUnderTheirFields()
     {
         $this->assertSame(['o:class', 'o:property'], $this->errorFields([
             'o:class' => 'Thing',
             'o:property' => 'name',
         ]));
+    }
+
+    public function testAnotherFormOfANamespaceUriIsAccepted()
+    {
+        $this->create();
+        // Namespace URIs are opaque, so another form is only a likely
+        // duplicate, which import details point out.
+        $other = $this->create([
+            'o:namespace_uri' => 'https://example.org/options/',
+            'o:prefix' => 'optionshttps',
+        ]);
+        $this->assertSame('https://example.org/options/', $other->namespaceUri());
+        // The exact namespace URI is taken.
+        $this->assertSame(['o:namespace_uri'], $this->errorFields([
+            'o:namespace_uri' => 'http://example.org/options#',
+        ]));
+    }
+
+    public function testFindByNamespaceUri()
+    {
+        // One vocabulary in http, and a newer one in https.
+        $http = $this->create();
+        $httpsId = $this->create([
+            'o:namespace_uri' => 'https://example.org/options/',
+            'o:prefix' => 'optionshttps',
+            'o:label' => 'Options in https',
+        ])->id();
+        $adapter = $this->services->get('Omeka\ApiAdapterManager')->get('vocabularies');
+        // An exact match first, whatever its capitals, as the database
+        // matches.
+        $this->assertSame($httpsId, $adapter->findByNamespaceUri('HTTPS://Example.org/options/')->getId());
+        // Else the oldest.
+        $this->assertSame($http->id(), $adapter->findByNamespaceUri('https://example.org/options#')->getId());
+        // Leaving one out.
+        $this->assertSame($httpsId, $adapter->findByNamespaceUri('https://example.org/options#', $http->id())->getId());
+        $this->assertNull($adapter->findByNamespaceUri('http://example.org/elsewhere#'));
     }
 
     public function testRepeatedClassIsReportedUnderClasses()

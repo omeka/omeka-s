@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A class and a property whose local names are the same once trimmed. The
+     class's English label is its local name; the property, whose URI has a
+     space after its name, has no label. -->
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <owl:Class rdf:about="#Work">
+    <rdfs:label xml:lang="en">Work</rdfs:label>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="#Work "/>
+</rdf:RDF>

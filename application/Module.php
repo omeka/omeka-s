@@ -25,7 +25,7 @@ class Module extends AbstractModule
     /**
      * This Omeka version.
      */
-    const VERSION = '4.3.0-alpha.1';
+    const VERSION = '4.3.0-alpha.2';
 
     /**
      * The vocabulary IRI used to define Omeka application data.

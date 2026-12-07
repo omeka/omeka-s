@@ -10,8 +10,7 @@ use Laminas\EventManager\EventManagerInterface;
 use Laminas\EventManager\AbstractListenerAggregate;
 use Laminas\I18n\Translator\TranslatorInterface as TranslatorInterface;
 use Laminas\Mvc\Application as LaminasApplication;
-use Laminas\Http\Header\HeaderInterface;
-use Laminas\Http\Request as HttpRequest;
+use Laminas\Http\PhpEnvironment\Request as PhpEnvironmentRequest;
 use Laminas\Mvc\MvcEvent;
 use Laminas\Permissions\Acl\Exception as AclException;
 use Laminas\Session\Config\SessionConfig;
@@ -281,7 +280,8 @@ class MvcListeners extends AbstractListenerAggregate
     /**
      * Authorize the current user against an API key.
      *
-     * The key is passed via the header "Authorization: Basic" (recommended) or
+     * The key is passed via the header "Authorization: Basic" (recommended),
+     * the key identity being the user and the key credential the password, or
      * via the query parameters "key_identity" and "key_credential", that are
      * prioritary for compatibility.
      *
@@ -300,8 +300,12 @@ class MvcListeners extends AbstractListenerAggregate
         // Don't mix the sources of the identity and of the credential.
         $identity = $request->getQuery('key_identity');
         $credential = $request->getQuery('key_credential');
-        if (is_null($identity) && is_null($credential)) {
-            [$identity, $credential] = $this->basicAuthApiKey($request);
+        // Php fills PHP_AUTH_USER and PHP_AUTH_PW from the header
+        // "Authorization: Basic". Only a request built from the server
+        // environment has them.
+        if (is_null($identity) && is_null($credential) && $request instanceof PhpEnvironmentRequest) {
+            $identity = $request->getServer('PHP_AUTH_USER');
+            $credential = $request->getServer('PHP_AUTH_PW');
         }
 
         if (is_null($identity) || is_null($credential)) {
@@ -314,41 +318,6 @@ class MvcListeners extends AbstractListenerAggregate
         $auth->getAdapter()->setIdentity($identity);
         $auth->getAdapter()->setCredential($credential);
         $auth->authenticate();
-    }
-
-    /**
-     * Get the api key passed with the header "Authorization: Basic".
-     *
-     * The key identity is the user and the key credential is the password.
-     *
-     * @param \Laminas\Stdlib\RequestInterface $request
-     * @return array The key identity and the key credential, that may be null.
-     */
-    protected function basicAuthApiKey($request)
-    {
-        $none = [null, null];
-        if (!$request instanceof HttpRequest) {
-            return $none;
-        }
-
-        // A repeated header returns an iterator, so there is no single key.
-        $header = $request->getHeaders()->get('Authorization');
-        if (!$header instanceof HeaderInterface) {
-            return $none;
-        }
-
-        // Another scheme may be managed by a module.
-        if (!preg_match('~^\s*Basic\s+(?<credentials>[A-Za-z0-9+/]+={0,2})\s*$~i', $header->getFieldValue(), $matches)) {
-            return $none;
-        }
-
-        // Only the key credential may contain a colon.
-        $credentials = base64_decode($matches['credentials'], true);
-        if ($credentials === false || !str_contains($credentials, ':')) {
-            return $none;
-        }
-
-        return explode(':', $credentials, 2);
     }
 
     /**

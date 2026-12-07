@@ -33,9 +33,10 @@ class MvcListenersTest extends TestCase
      */
     public function testAuthenticateApiKey(array $headers, array $query, $expectedIdentity, $expectedCredential)
     {
-        $request = new \Laminas\Http\Request;
-        foreach ($headers as $name => $value) {
-            $request->getHeaders()->addHeaderLine($name, $value);
+        $request = new \Laminas\Http\PhpEnvironment\Request;
+        // Php decodes the header "Authorization: Basic" into these variables.
+        if ($headers) {
+            $request->setServer(new \Laminas\Stdlib\Parameters($headers));
         }
         $request->setQuery(new \Laminas\Stdlib\Parameters($query));
 
@@ -91,39 +92,24 @@ class MvcListenersTest extends TestCase
     {
         return [
             'basic auth header' => [
-                ['Authorization' => 'Basic ' . base64_encode('head_id:head_cred')],
+                ['PHP_AUTH_USER' => 'head_id', 'PHP_AUTH_PW' => 'head_cred'],
                 [],
                 'head_id', 'head_cred',
             ],
             'query parameters take precedence over the header' => [
-                ['Authorization' => 'Basic ' . base64_encode('head_id:head_cred')],
+                ['PHP_AUTH_USER' => 'head_id', 'PHP_AUTH_PW' => 'head_cred'],
                 ['key_identity' => 'query_id', 'key_credential' => 'query_cred'],
                 'query_id', 'query_cred',
             ],
             'a partial query parameter is not completed with the header' => [
-                ['Authorization' => 'Basic ' . base64_encode('head_id:head_cred')],
+                ['PHP_AUTH_USER' => 'head_id', 'PHP_AUTH_PW' => 'head_cred'],
                 ['key_identity' => 'query_id'],
                 null, null,
             ],
             'a credential with a colon' => [
-                ['Authorization' => 'Basic ' . base64_encode('head_id:head:cred')],
+                ['PHP_AUTH_USER' => 'head_id', 'PHP_AUTH_PW' => 'head:cred'],
                 [],
                 'head_id', 'head:cred',
-            ],
-            'another scheme is skipped' => [
-                ['Authorization' => 'Bearer ' . base64_encode('head_id:head_cred')],
-                [],
-                null, null,
-            ],
-            'a basic value that is not base64' => [
-                ['Authorization' => 'Basic not base64!'],
-                [],
-                null, null,
-            ],
-            'a basic value without a colon' => [
-                ['Authorization' => 'Basic ' . base64_encode('head_id')],
-                [],
-                null, null,
             ],
             'no key' => [
                 [],

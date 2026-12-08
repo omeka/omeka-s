@@ -10,6 +10,7 @@ use Laminas\EventManager\EventManagerInterface;
 use Laminas\EventManager\AbstractListenerAggregate;
 use Laminas\I18n\Translator\TranslatorInterface as TranslatorInterface;
 use Laminas\Mvc\Application as LaminasApplication;
+use Laminas\Http\PhpEnvironment\Request as PhpEnvironmentRequest;
 use Laminas\Mvc\MvcEvent;
 use Laminas\Permissions\Acl\Exception as AclException;
 use Laminas\Session\Config\SessionConfig;
@@ -152,7 +153,7 @@ class MvcListeners extends AbstractListenerAggregate
     /**
      * Set the default locale.
      *
-     * Note that we only set a defualt locale when the intl extension is loaded
+     * Note that we only set a default locale when the intl extension is loaded
      * and when the locale isn't "debug". The "debug" locale is a special case
      * used by Omeka to detect translated strings on the page wihout switching
      * to another language. Otherwise there will be a "Found unconstructed
@@ -279,6 +280,11 @@ class MvcListeners extends AbstractListenerAggregate
     /**
      * Authorize the current user against an API key.
      *
+     * The key is passed via the header "Authorization: Basic" (recommended),
+     * the key identity being the user and the key credential the password, or
+     * via the query parameters "key_identity" and "key_credential", that are
+     * prioritary for compatibility.
+     *
      * @param MvcEvent $event
      */
     public function authenticateApiKey(MvcEvent $event)
@@ -289,8 +295,18 @@ class MvcListeners extends AbstractListenerAggregate
             return;
         }
 
-        $identity = $event->getRequest()->getQuery('key_identity');
-        $credential = $event->getRequest()->getQuery('key_credential');
+        $request = $event->getRequest();
+
+        // Don't mix the sources of the identity and of the credential.
+        $identity = $request->getQuery('key_identity');
+        $credential = $request->getQuery('key_credential');
+        // Php fills PHP_AUTH_USER and PHP_AUTH_PW from the header
+        // "Authorization: Basic". Only a request built from the server
+        // environment has them.
+        if (is_null($identity) && is_null($credential) && $request instanceof PhpEnvironmentRequest) {
+            $identity = $request->getServer('PHP_AUTH_USER');
+            $credential = $request->getServer('PHP_AUTH_PW');
+        }
 
         if (is_null($identity) || is_null($credential)) {
             // No identity/credential key to authenticate against.

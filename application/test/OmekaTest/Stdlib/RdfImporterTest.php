@@ -2,8 +2,8 @@
 namespace Omeka\Stdlib;
 
 use Laminas\Http\Client as LaminasClient;
-use Laminas\Http\Request as LaminasRequest;
 use Laminas\Http\Response as LaminasResponse;
+use Laminas\Uri\Http;
 use Omeka\Api\Exception\ValidationException;
 use Omeka\Test\DbTestCase;
 
@@ -159,9 +159,9 @@ class RdfImporterTest extends DbTestCase
     }
 
     /**
-     * A client answering the importer's requests in turn, keeping each one's
-     * Accept header. Like Laminas' client told to follow no redirects, it
-     * moves to a redirect's location without following it.
+     * A client answering the importer's requests in turn, in place of a
+     * server, keeping each one's Accept header. It follows redirects as
+     * Laminas' client does, since only the sending is replaced.
      *
      * @param LaminasResponse[] $responses
      * @return LaminasClient
@@ -172,16 +172,10 @@ class RdfImporterTest extends DbTestCase
             public $responses = [];
             public $accepts = [];
 
-            public function send(?LaminasRequest $request = null)
+            protected function doRequest(Http $uri, $method, $secure = false, $headers = [], $body = '')
             {
-                $accept = $this->getRequest()->getHeaders()->get('Accept');
-                $this->accepts[] = $accept ? $accept->getFieldValue() : null;
-                $response = array_shift($this->responses);
-                if ($response->isRedirect()) {
-                    $this->resetParameters(false, false);
-                    $this->setUri($response->getHeaders()->get('Location')->getFieldValue());
-                }
-                return $response;
+                $this->accepts[] = $headers['Accept'] ?? null;
+                return array_shift($this->responses)->toString();
             }
         };
         $client->responses = $responses;
@@ -252,10 +246,12 @@ class RdfImporterTest extends DbTestCase
     public function testReadingAUrlStopsAfterTooManyRedirects()
     {
         $responses = [];
-        for ($i = 0; $i <= RdfImporter::MAX_REDIRECTS + 1; $i++) {
+        for ($i = 0; $i < 5; $i++) {
             $responses[] = $this->redirectTo('https://example.org/' . $i);
         }
         $client = $this->answerFetches($responses);
+        // The client's limit, which the importer keeps.
+        $client->setOptions(['maxredirects' => 2]);
         try {
             $this->classesAtUrl($client);
             $this->fail('The redirects were followed without end');
@@ -263,7 +259,7 @@ class RdfImporterTest extends DbTestCase
             $this->assertSame('Could not load vocabulary from URL.', $e->getMessage());
         }
         // The first request and one for each redirect followed.
-        $this->assertCount(RdfImporter::MAX_REDIRECTS + 1, $client->accepts);
+        $this->assertCount(3, $client->accepts);
     }
 
     public function testReadingAPrivateAddressIsRefused()

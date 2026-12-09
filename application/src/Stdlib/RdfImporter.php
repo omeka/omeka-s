@@ -16,11 +16,6 @@ use Omeka\Http\ClientNoPrivate;
 class RdfImporter
 {
     /**
-     * How many redirects fetchUrl() follows.
-     */
-    const MAX_REDIRECTS = 5;
-
-    /**
      * @var \Omeka\Api\Manager
      */
     protected $apiManager;
@@ -326,19 +321,12 @@ class RdfImporter
                 $accept = RdfFormat::getFormat($format)->getDefaultMimeType();
             }
             $client->setUri($url);
-            // Follow redirects here, since the client drops the Accept header
-            // when it follows one. Told to follow none, it still moves to the
-            // redirect's location, so sending again follows it.
-            $client->setOptions(['maxredirects' => 0]);
-            $redirects = 0;
-            do {
-                $client->setMethod('GET');
-                $client->setHeaders(['Accept' => $accept]);
-                $response = $client->send();
-                $follow = $response->isRedirect() && $response->getHeaders()->has('Location')
-                    && $redirects < self::MAX_REDIRECTS;
-                $redirects++;
-            } while ($follow);
+            $client->setMethod('GET');
+            $client->setHeaders(['Accept' => $accept]);
+            // Keep the Accept header through redirects. A 303 still drops it, but
+            // usually points to a file already in the format asked for.
+            $client->setOptions(['strictredirects' => true]);
+            $response = $client->send();
         } catch (\Exception $e) {
             throw new ValidationException('Could not load vocabulary from URL.', 0, $e); // @translate
         }

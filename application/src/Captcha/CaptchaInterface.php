@@ -22,7 +22,9 @@ interface CaptchaInterface
      * as its default. Return elements only (no fieldsets) and use names that
      * are unique across the settings form. The settings of unselected
      * providers are hidden, so their elements must be valid when left as they
-     * are: don't make empty text inputs required.
+     * are: don't make empty text inputs required. To mark a setting the
+     * provider needs, use the "show_required" option and an "aria-required"
+     * attribute instead.
      */
     public function getSettingElements(): array;
 

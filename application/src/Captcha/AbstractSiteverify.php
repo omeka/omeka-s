@@ -75,9 +75,11 @@ abstract class AbstractSiteverify implements CaptchaInterface
                 'name' => $this->getSiteKeySetting(),
                 'options' => [
                     'label' => $this->getSiteKeyLabel(),
+                    'show_required' => true,
                 ],
                 'attributes' => [
                     'id' => $this->getSiteKeySetting(),
+                    'aria-required' => 'true',
                 ],
             ],
             [
@@ -85,9 +87,11 @@ abstract class AbstractSiteverify implements CaptchaInterface
                 'name' => $this->getSecretKeySetting(),
                 'options' => [
                     'label' => $this->getSecretKeyLabel(),
+                    'show_required' => true,
                 ],
                 'attributes' => [
                     'id' => $this->getSecretKeySetting(),
+                    'aria-required' => 'true',
                 ],
             ],
         ];

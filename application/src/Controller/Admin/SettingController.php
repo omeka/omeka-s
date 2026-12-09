@@ -37,12 +37,16 @@ class SettingController extends AbstractActionController
                     $this->settings()->set($id, $value);
                 }
                 $this->messenger()->addSuccess('Settings successfully updated'); // @translate
-                $this->warnIfCaptchaInactive($data['captcha'] ?? null);
                 return $this->redirect()->toRoute(null, ['action' => 'browse'], true);
             } else {
                 $this->messenger()->addFormErrors($form);
             }
         }
+
+        // Check the saved setting every time this page loads, so the warning
+        // stays until the CAPTCHA settings are complete. Saving redirects
+        // here, so the warning also follows a save.
+        $this->warnIfCaptchaInactive($this->settings()->get('captcha'));
 
         $view = new ViewModel;
         $view->setVariable('form', $form);

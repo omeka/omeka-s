@@ -21,7 +21,8 @@ class RdfImporterTest extends DbTestCase
         $services = self::getApplication()->getServiceManager();
         $apiManager = $services->get('Omeka\ApiManager');
         $entityManager = $services->get('Omeka\EntityManager');
-        $this->rdfImporter = new RdfImporter($apiManager, $entityManager);
+        $httpClient = $services->get('Omeka\HttpClientNoPrivate');
+        $this->rdfImporter = new RdfImporter($apiManager, $entityManager, $httpClient);
     }
 
     public function testGetMembers()

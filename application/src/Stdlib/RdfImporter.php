@@ -11,7 +11,6 @@ use Omeka\Api\Exception\ValidationException;
 use Omeka\Api\Manager as ApiManager;
 use Omeka\Entity\Property;
 use Omeka\Entity\ResourceClass;
-use Omeka\Http\ClientNoPrivate;
 
 class RdfImporter
 {
@@ -26,9 +25,7 @@ class RdfImporter
     protected $entityManager;
 
     /**
-     * The client fetchUrl() fetches with.
-     *
-     * @var HttpClient|null
+     * @var HttpClient
      */
     protected $httpClient;
 
@@ -61,9 +58,8 @@ class RdfImporter
         'owl:InverseFunctionalProperty',
     ];
 
-    public function __construct(ApiManager $apiManager, EntityManager $entityManager,
-        ?HttpClient $httpClient = null
-    ) {
+    public function __construct(ApiManager $apiManager, EntityManager $entityManager, HttpClient $httpClient)
+    {
         $this->apiManager = $apiManager;
         $this->entityManager = $entityManager;
         $this->httpClient = $httpClient;
@@ -314,7 +310,7 @@ class RdfImporter
      */
     protected function fetchUrl($url, $format)
     {
-        $client = $this->httpClient ?? new ClientNoPrivate;
+        $client = $this->httpClient;
         try {
             $accept = 'application/ld+json,application/rdf+xml;q=0.9,text/turtle;q=0.8,application/n-triples;q=0.7';
             if ('guess' !== $format) {

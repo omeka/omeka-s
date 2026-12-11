@@ -2,8 +2,11 @@
 namespace Omeka\Stdlib;
 
 use Doctrine\ORM\EntityManager;
+use EasyRdf\Format as RdfFormat;
 use EasyRdf\Graph as RdfGraph;
 use EasyRdf\Resource as RdfResource;
+use Laminas\Http\Client as HttpClient;
+use Laminas\Http\Header\ContentType;
 use Omeka\Api\Exception\ValidationException;
 use Omeka\Api\Manager as ApiManager;
 use Omeka\Entity\Property;
@@ -20,6 +23,11 @@ class RdfImporter
      * @var EntityManager
      */
     protected $entityManager;
+
+    /**
+     * @var HttpClient
+     */
+    protected $httpClient;
 
     /**
      * Class types to import.
@@ -50,10 +58,11 @@ class RdfImporter
         'owl:InverseFunctionalProperty',
     ];
 
-    public function __construct(ApiManager $apiManager, EntityManager $entityManager)
+    public function __construct(ApiManager $apiManager, EntityManager $entityManager, HttpClient $httpClient)
     {
         $this->apiManager = $apiManager;
         $this->entityManager = $entityManager;
+        $this->httpClient = $httpClient;
     }
 
     /**
@@ -112,8 +121,13 @@ class RdfImporter
                 if (!isset($options['url'])) {
                     throw new ValidationException('No URL specified for the URL import strategy.');
                 }
+                [$data, $mediaType] = $this->fetchUrl($options['url'], $options['format']);
+                $format = $options['format'];
+                if ('guess' === $format && $mediaType) {
+                    $format = $mediaType;
+                }
                 try {
-                    $graph->load($options['url'], $options['format']);
+                    $graph->parse($data, $format, $options['url']);
                 } catch (\EasyRdf\Exception $e) {
                     throw new ValidationException('Could not load vocabulary from URL.');
                 }
@@ -286,6 +300,48 @@ class RdfImporter
     }
 
     /**
+     * Fetch the vocabulary file at a URL as EasyRdf's load() would, but
+     * refusing private and reserved addresses, which load() can't.
+     *
+     * @param string $url
+     * @param string $format A format, or "guess"
+     * @return array The file's contents, and its media type or null
+     * @throws ValidationException
+     */
+    protected function fetchUrl($url, $format)
+    {
+        $client = $this->httpClient;
+        try {
+            $accept = 'application/ld+json,application/rdf+xml;q=0.9,text/turtle;q=0.8,application/n-triples;q=0.7';
+            if ('guess' !== $format) {
+                $accept = RdfFormat::getFormat($format)->getDefaultMimeType();
+            }
+            $client->setUri($url);
+            $client->setMethod('GET');
+            $client->setHeaders(['Accept' => $accept]);
+            // Keep the Accept header through redirects. A 303 still drops it, but
+            // usually points to a file already in the format asked for.
+            $client->setOptions(['strictredirects' => true]);
+            $response = $client->send();
+        } catch (\Exception $e) {
+            throw new ValidationException('Could not load vocabulary from URL.', 0, $e); // @translate
+        }
+        if (!$response->isSuccess()) {
+            throw new ValidationException('Could not load vocabulary from URL.'); // @translate
+        }
+        $body = $response->getBody();
+        // Not a ContentType when there's no header, or it can't be read.
+        $mediaType = null;
+        $contentType = $response->getHeaders()->get('Content-Type');
+        if ($contentType instanceof ContentType) {
+            $mediaType = $contentType->getMediaType();
+        }
+        // Free the client's copy of the response before the file is parsed.
+        $client->resetParameters();
+        return [$body, $mediaType];
+    }
+
+    /**
      * Calculate the difference between two vocabulary members.
      *
      * Only gets the diffs that we can process safely: add new members and
@@ -336,8 +392,10 @@ class RdfImporter
             foreach ($graph->allOfType($type) as $resource) {
                 // The resource must be a local member of the vocabulary.
                 if ($resource->getUri() === $namespaceUri . $resource->localName()) {
-                    $members[$resource->localName()] = [
-                        'label' => $this->getLabel($resource, $labelProperty, $lang, $resource->localName()),
+                    // Trimmed, as the API trims it, so it matches the stored local name.
+                    $localName = trim((string) $resource->localName());
+                    $members[$localName] = [
+                        'label' => $this->getLabel($resource, $labelProperty, $lang, $localName),
                         'comment' => $this->getComment($resource, $commentProperty, $lang),
                     ];
                 }
@@ -362,7 +420,9 @@ class RdfImporter
     {
         $label = $resource->get($labelProperty, 'literal', $lang) ?: $resource->get($labelProperty, 'literal');
         if ($label) {
-            $value = $label->getValue();
+            // Trimmed, as the API trims it, and read as a string, since
+            // getValue() may give a typed literal as a DateTime.
+            $value = trim((string) $label);
             if ('' !== $value) {
                 return $value;
             }

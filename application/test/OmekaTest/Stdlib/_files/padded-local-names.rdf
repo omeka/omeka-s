@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Terms whose URIs have white space around their local names, as a file
+     that named a property rdf:about="#timeOfPublication " did, which Omeka
+     stores trimmed: a class and a property with a space after, a property
+     with a space before, and one with a tab after, written &#9; since a tab
+     typed in an attribute reads as a space. Also a property whose English
+     label is its local name, and one with no label. Named relative to the
+     file, so they're in the namespace it's read with,
+     http://example.org/names#. -->
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <owl:Class rdf:about="#Work ">
+    <rdfs:label xml:lang="en">Creative work</rdfs:label>
+    <rdfs:label xml:lang="fr">Œuvre</rdfs:label>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="#timeOfPublication ">
+    <rdfs:label xml:lang="en">Time of publication</rdfs:label>
+    <rdfs:label xml:lang="fr">Date de publication</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="# publisher">
+    <rdfs:label xml:lang="en">Publisher</rdfs:label>
+    <rdfs:label xml:lang="fr">Éditeur</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#edition&#9;">
+    <rdfs:label xml:lang="en">Edition</rdfs:label>
+    <rdfs:label xml:lang="fr">Édition</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#isbn ">
+    <rdfs:label xml:lang="en">isbn</rdfs:label>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#pages "/>
+</rdf:RDF>

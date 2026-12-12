@@ -7,11 +7,26 @@ use Omeka\Test\TestCase;
 
 class UrlTest extends TestCase
 {
-    public function testAcceptsValid()
+    public static function validUrlProvider()
+    {
+        return [
+            ['http://example.com'],
+            ['https://example.com'],
+            ['//example.com'],
+            ['/example.anything'],
+            ['example.anything'],
+            ['#fragment'],
+        ];
+    }
+
+    /**
+     * @dataProvider validUrlProvider
+     */
+    public function testAcceptsValid($url)
     {
         $urlLink = new Url;
         $errorStore = new ErrorStore;
-        $this->assertTrue($urlLink->isValid(['label' => 'Label', 'url' => 'http://example.com'], $errorStore));
+        $this->assertTrue($urlLink->isValid(['label' => 'Label', 'url' => $url], $errorStore));
     }
 
     public function testRejectsMissingKeys()
@@ -51,12 +66,15 @@ class UrlTest extends TestCase
             ['   '],
             ["\t\r\n"],
             ["\x01http://example.com"],
+            ["\x7fhttp://example.com"],
             ["http\x01://example.com"],
+            ["http\x7f://example.com"],
             ['javascript:alert()'],
             ["jav\tascript:alert()"],
             ["jav\r\nascript:alert()"],
             ['  javascript:alert()  '],
             ["\fjavascript:alert()"],
+            ["javascript:///alert()"],
         ];
     }
 

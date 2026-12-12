@@ -37,10 +37,11 @@ class Uri extends AbstractDataType implements ValueAnnotatingInterface, Conversi
         if ('' === $uri) {
             return false;
         }
-        if (preg_match('/[\x00-\x1F]/', $uri)) {
+        if (preg_match('/[\x00-\x1F\x7F]/', $uri)) {
             return false;
         }
-        if ('javascript' === parse_url(strtolower($uri), \PHP_URL_SCHEME)) {
+        $scheme = parse_url(strtolower($uri), \PHP_URL_SCHEME);
+        if (false === $scheme || 'javascript' === $scheme) {
             return false;
         }
         return true;

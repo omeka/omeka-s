@@ -183,6 +183,15 @@ class VocabularyController extends AbstractActionController
 
     public function updateAction()
     {
+        $vocabulary = $this->api()->read('vocabularies', $this->params('id'))->getContent();
+        if ($vocabulary->isPermanent()) {
+            throw new Exception\PermissionDeniedException('Cannot update a permanent vocabulary');
+        }
+        // The importer writes to the vocabulary directly, without the API's
+        // permission checks, so check them here.
+        if (!$vocabulary->userIsAllowed('update')) {
+            throw new Exception\PermissionDeniedException('User does not have permission to update this vocabulary');
+        }
         if ($this->getRequest()->isPost()) {
             $data = $this->params()->fromPost();
             $form = $this->getForm(VocabularyUpdateForm::class);
@@ -200,6 +209,10 @@ class VocabularyController extends AbstractActionController
     public function deleteAction()
     {
         if ($this->getRequest()->isPost()) {
+            $vocabulary = $this->api()->read('vocabularies', $this->params('id'))->getContent();
+            if ($vocabulary->isPermanent()) {
+                throw new Exception\PermissionDeniedException('Cannot delete a permanent vocabulary');
+            }
             $form = $this->getForm(ConfirmForm::class);
             $form->setData($this->getRequest()->getPost());
             if ($form->isValid()) {

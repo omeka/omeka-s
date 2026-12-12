@@ -30,12 +30,13 @@ class Url implements LinkInterface
         }
         // Reject URLs with any of the C0 control characters after trimming and tab/newline stripping
         // They're unlikely in real data, browsers trim them and they trip up parse_url, so just reject them
-        if (preg_match('/[\x00-\x1F]/', $url)) {
+        if (preg_match('/[\x00-\x1F\x7F]/', $url)) {
             $errorStore->addError('o:navigation', 'Invalid navigation: URL link contains invalid character');
             return false;
         }
-        if ('javascript' === parse_url(strtolower($url), \PHP_URL_SCHEME)) {
-            $errorStore->addError('o:navigation', 'Invalid navigation: URL link invalid scheme');
+        $scheme = parse_url(strtolower($url), \PHP_URL_SCHEME);
+        if (false === $scheme || 'javascript' === $scheme) {
+            $errorStore->addError('o:navigation', 'Invalid navigation: URL link invalid');
             return false;
         }
         return true;

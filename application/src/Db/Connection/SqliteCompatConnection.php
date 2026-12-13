@@ -1358,6 +1358,21 @@ SQL;
             $parts = explode((string) $delimiter, (string) $value);
             return implode((string) $delimiter, $count > 0 ? array_slice($parts, 0, $count) : array_slice($parts, $count));
         }, 3);
+        $create('locate', function ($substr, $str, $pos = 1) {
+            // MySQL: 1-based position of substr in str, searching from pos; 0
+            // if absent or pos is out of range. Case-insensitive, as with the
+            // utf8mb4 collations Omeka S uses, and multibyte safe.
+            if ($substr === null || $str === null || $pos === null) {
+                return null;
+            }
+            $str = (string) $str;
+            $pos = (int) $pos;
+            if ($pos < 1 || $pos > mb_strlen($str, 'UTF-8') + 1) {
+                return 0;
+            }
+            $found = mb_stripos($str, (string) $substr, $pos - 1, 'UTF-8');
+            return $found === false ? 0 : $found + 1;
+        }, -1);
         $create('rand', function () {
             // ponytail: a seed argument is ignored, add seeding if a module relies on repeatable order.
             return mt_rand() / (mt_getrandmax() + 1);

@@ -7,9 +7,12 @@ if ('sorted-asc' == $class) {
 } else {
     $title = sprintf($translate('Sort by %s'), $label);
 }
+// At narrow widths Tablesaw repeats each header in the rows as a label. Its
+// sort button class makes it copy only the link's text, so the labels aren't
+// links: sorting there is the sort menu's.
 ?>
 <a href="<?php echo $this->escapeHtml($url); ?>"
-    class="<?php echo $this->escapeHtml($class); ?>"
+    class="<?php echo $this->escapeHtml($class); ?> tablesaw-sortable-btn"
     title="<?php echo $this->escapeHtml($title); ?>">
     <?php echo $this->escapeHtml($label); ?>
 </a>

@@ -3,6 +3,7 @@ namespace Omeka\Form;
 
 use DateTimeZone;
 use Laminas\Form\Form;
+use Omeka\Form\Element\ServerUrl;
 
 class InstallationForm extends Form
 {
@@ -73,6 +74,18 @@ class InstallationForm extends Form
         ]);
         $this->get('user')->get('password-confirm')->setIsRequired(true);
 
+        $this->get('settings')->add([
+            'name' => 'server_url',
+            'type' => ServerUrl::class,
+            'options' => [
+                'label' => 'Server URL', // @translate
+                'info' => 'Server URL for the installation. The URL will be autodetected if left blank, but this can be less secure.', // @translate
+
+            ],
+            'attributes' => [
+                'id' => 'server-url',
+            ],
+        ]);
         $this->get('settings')->add([
             'name' => 'installation_title',
             'type' => 'Text',

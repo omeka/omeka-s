@@ -24,6 +24,7 @@ class AddDefaultSettingsTask implements TaskInterface
         $this->defaultSettings['installation_title'] = $vars['installation_title'];
         $this->defaultSettings['time_zone'] = $vars['time_zone'];
         $this->defaultSettings['locale'] = $vars['locale'];
+        $this->defaultSettings['server_url'] = $vars['server_url'] ?? '';
 
         $settings = $installer->getServiceLocator()->get('Omeka\Settings');
         foreach ($this->defaultSettings as $id => $value) {

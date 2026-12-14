@@ -30,6 +30,10 @@ class ResourceForm extends Form implements EventManagerAwareInterface
         $resource = $this->getResource();
 
         $this->setAttribute('class', 'resource-form');
+        // The form makes its value inputs in script, without names, so a browser
+        // restoring them after Back fills them by position and can put values
+        // under the wrong properties.
+        $this->setAttribute('autocomplete', 'off');
         $this->add([
             'name' => 'o:resource_template[o:id]',
             'type' => ResourceSelect::class,

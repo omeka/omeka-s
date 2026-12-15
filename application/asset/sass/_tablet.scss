@@ -57,6 +57,11 @@ header {
     nav ul.navigation > li:not(:first-of-type) {
         margin-top: 0;
     }
+
+    nav ul.navigation li li {
+        display: list-item;
+        margin-left: $spacing-large;
+    }
 }
 
 .logo {

@@ -34,7 +34,7 @@ header {
     z-index: 1000;
     min-height: 0;
 
-    .button {
+    #mobile-nav .button {
         border-radius: 0px;
         position: absolute;
         top: 0;
@@ -245,43 +245,20 @@ div[role="main"] {
 
 #user {
     text-align: center;
+    flex-direction: column;
+    font-size: inherit;
+    line-height: 2;
+    padding: 1em;
+    gap: 1em;
 }
 
 #user .user-id {
-    color: $copy-gray;
-    width: 100%;
-    margin: 0 $spacing-small $spacing-large;
-
-    a {
-        color: $red;
-    }
+    margin: 0;
 }
 
-#user .logout {
-    display: block;
-    margin: $spacing-medium $spacing-small;
-    font-size: $base-font-size;
-    color: $copy-gray;
-    border-radius: 3px;
-    width: calc(100% - #{$spacing-medium});
-    min-height: (1.5 * $spacing-large);
-    background-color: rgba(0,0,0,.08);
-    border-radius: 3px;
-    border: 0;
-    box-shadow: 0 0 0 1px rgba(0,0,0,.15) inset;
-    padding: $spacing-small 10px;
-    display: inline-block;
-    text-align: center;
-    cursor: pointer;
-    margin: 0 $spacing-small;
-
-    &:last-of-type:before {
-        content: "";
-    }
-
-    a {
-        color: $copy-gray;
-    }
+#user .user-show {
+    flex: 1;
+    max-width: none;
 }
 
 #page-actions {

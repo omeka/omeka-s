@@ -614,7 +614,7 @@ div[role="main"] > .messages {
 
 .warning,
 .warning a {
-    color: orange;
+    color: darken(orange, 20%);
 }
 
 .version-notification {

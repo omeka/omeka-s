@@ -7,8 +7,10 @@ $expanded = $resourceClassId || $id;
 ?>
 
 <div id="item-results">
-
-<h3><?php echo $translate('Select item set'); ?></h3>
+<div class="sidebar-header">
+    <h3><?php echo $translate('Select item set'); ?></h3>
+    <a href="#" class="sidebar-close o-icon-close"><span class="screen-reader-text"><?php echo $translate('Close'); ?></span></a>
+</div>
 <div class="search-nav">
     <div id="sidebar-resource-search" class="resource-search" data-search-url="<?php echo $escape($this->url(null, [], [], true)); ?>">
         <input type="text" name="search" value="<?php echo $escape($searchValue); ?>" id="resource-list-search">

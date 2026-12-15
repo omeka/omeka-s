@@ -1,5 +1,9 @@
 @import "font-awesome/variables";
 
+html {
+    scroll-padding-top: 3.5 * $spacing-large;
+}
+
 script {
     display: none !important;
 }

@@ -150,6 +150,7 @@ class ResourceBatchUpdateForm extends Form implements EventManagerAwareInterface
                     ],
                     'options' => [
                         'label' => 'Add to item sets', // @translate
+                        'query' => ['is_open' => true],
                     ],
                 ]);
 

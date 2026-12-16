@@ -193,6 +193,7 @@ class ItemAdapter extends AbstractResourceEntityAdapter
 
         if ($this->shouldHydrate($request, 'o:item_set')) {
             $itemSetsData = $request->getValue('o:item_set', []);
+            $acl = $this->getServiceLocator()->get('Omeka\Acl');
             $itemSetAdapter = $this->getAdapter('item_sets');
             $itemSets = $entity->getItemSets();
             $itemSetsToRetain = [];
@@ -215,6 +216,12 @@ class ItemAdapter extends AbstractResourceEntityAdapter
                 if (!$itemSet) {
                     // Assign item set that was not already assigned.
                     $itemSet = $itemSetAdapter->findEntity($itemSetId);
+                    if (!$acl->userIsAllowed($itemSet, 'can-assign-items')) {
+                        // A user without the "can-assign-items" privilege
+                        // cannot assign an item set that is closed and not
+                        // their own.
+                        continue;
+                    }
                     $itemSets->add($itemSet);
                 }
                 $itemSetsToRetain[] = $itemSet;

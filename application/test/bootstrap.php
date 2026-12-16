@@ -1,5 +1,6 @@
 <?php
 require dirname(dirname(__DIR__)) . '/bootstrap.php';
+require __DIR__ . '/overrides/SessionManager.php';
 
 //make sure error reporting is on for testing
 error_reporting(E_ALL);

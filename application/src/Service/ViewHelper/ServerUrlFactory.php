@@ -25,6 +25,10 @@ class ServerUrlFactory implements FactoryInterface
         }
 
         $parts = parse_url($serverUrlSetting);
+        if (!is_array($parts)) {
+            return $helper;
+        }
+
         $scheme = $parts['scheme'] ?? '';
         $host = $parts['host'] ?? '';
 

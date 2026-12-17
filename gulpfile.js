@@ -325,7 +325,7 @@ function taskDepsJs(cb) {
         'jstree': 'dist/jstree.min.js',
         'lightgallery': ['lightgallery.min.js', '[c]ss/lightgallery-bundle.min.css', '[f]onts/**', '[i]mages/**',
             '[p]lugins/@(hash|rotate|thumbnail|video|zoom)/*.min.js'],
-        'mirador': ['dist/**', '!dist/*.es.*'],
+        'mirador': ['dist/mirador.min.*'],
         'openseadragon': 'build/openseadragon/**',
         'sortablejs': 'Sortable.min.js',
         'tablesaw': 'dist/stackonly/**'

@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-05 17:41-0400\n"
+"POT-Creation-Date: 2026-12-16 23:11-0500\n"
 "PO-Revision-Date: 2017-06-13 18:56+0000\n"
 "Last-Translator: John Flatness <john@omeka.org>, 2023\n"
 "Language-Team: Serbian (Serbia) (https://app.transifex.com/omeka/teams/14184/sr_RS/)\n"
@@ -91,6 +91,46 @@ msgstr "Добродошли"
 msgid "Browse"
 msgstr "Прегледајте"
 
+#: application/src/Api/Adapter/SiteAdapter.php:440
+msgid ""
+"    <p>Welcome to your new site. This is an example page.</p>\n"
+"    <ul>\n"
+"        <li>This is a bullet list.</li>\n"
+"        <li>Second entry.</li>\n"
+"    </ul>\n"
+"    <p>Back to normal again.</p>\n"
+"    <ol>\n"
+"        <li>This is an ordered list.</li>\n"
+"        <li>Second entry.</li>\n"
+"    </ol>\n"
+"    <p>Back to normal again.</p>\n"
+"    <blockquote>This is a blockquote.</blockquote>\n"
+"    <p>Back to normal again.</p>\n"
+"    <div><a href=\"#\">This text is a link, which currently points to nothing.</a></div>\n"
+"    <p><strong>This text is bold, in a &lt;strong&gt; tag.</strong></p>\n"
+"    <p><em>This text is italicized, in an &lt;em&gt; tag.</em></p>\n"
+"    <p><u>This text is underlined, in a &lt;u&gt; tag.</u></p>\n"
+"    <p><s>This text has a strikethrough, in a &lt;s&gt; tag.</s></p>\n"
+"    <p>This text is <sub>subscript</sub> and <sup>superscript</sup> using &lt;sub&gt; and &lt;sup&gt;, which can be used for adding notes and citations.</p>\n"
+"    <hr>\n"
+"    <h1>This is an H1 title. It is bigger than the Page Title, which is rendered in H2.</h1>\n"
+"    <h2>This is an H2 header, the same size as the Page Title.</h2>\n"
+"    <h3>This is an H3 subheader.</h3>\n"
+"    <h4>This is an H4 subheader.</h4>\n"
+"    <h5>This is an H5 subheader.</h5>\n"
+"    <h6>This is an H6 subheader.</h6>"
+msgstr ""
+
+#: application/src/Api/Adapter/SiteAdapter.php:473
+msgid ""
+"    <h2 style=\"font-style:italic;\">This is the &quot;Italic Title&quot; block style.</h2>\n"
+"    <div style=\"background:#eeeeee;border:1px solid #cccccc;padding:5px 10px;\">This is the &quot;Special Container&quot; block style.</div>\n"
+"    <p><span class=\"marker\">This is the &quot;Marker&quot; inline style. </span></p>\n"
+"    <p><small>This text is inside a &quot;small&quot; inline style.</small> This is normal text.</p>\n"
+"    <p><code>This is the &quot;Computer Code&quot; inline style.</code></p>\n"
+"    <p><span dir=\"rtl\" lang=\"ar\">لكن لا بد أن أوضح لك أن كل هذه الأفكار المغلوطة حول استنكار النشوة وتمجيد الألم يعرض هذا النص من اليمين إلى اليسار.</span></p>"
+msgstr ""
+
 #: application/src/Api/Manager.php:201
 #, php-format
 msgid "The API does not support the \"%s\" resource."
@@ -109,6 +149,7 @@ msgstr "[Без наслова]"
 msgid "Default"
 msgstr "Подразумијевано"
 
+#: application/src/ColumnType/IsActive.php:42
 #: application/src/ColumnType/IsOpen.php:42
 #: application/src/ColumnType/IsPublic.php:42
 #: application/view/common/navigation-link-form/url.phtml:15
@@ -120,6 +161,7 @@ msgstr "Подразумијевано"
 msgid "Yes"
 msgstr "Да"
 
+#: application/src/ColumnType/IsActive.php:43
 #: application/src/ColumnType/IsOpen.php:43
 #: application/src/ColumnType/IsPublic.php:43
 #: application/view/common/navigation-link-form/url.phtml:14
@@ -213,7 +255,7 @@ msgid "Resource not found with id %s."
 msgstr "Ресурс са идентификатором %s није пронађен."
 
 #: application/src/DataType/Resource/Item.php:27
-#: application/view/common/cross-site-search/results.phtml:40
+#: application/view/common/cross-site-search/results.phtml:41
 #: application/view/common/data-type/resource.phtml:23
 #: application/view/layout/layout-admin.phtml:67
 #: application/view/omeka/admin/item-set/show-details.phtml:22
@@ -255,7 +297,7 @@ msgstr ""
 msgid "Media"
 msgstr "Медија"
 
-#: application/src/Db/Migration/Manager.php:112
+#: application/src/Db/Migration/Manager.php:111
 msgid "Migration file did not contain the expected class"
 msgstr "Фајл за миграцију не садржи очекивану класу"
 
@@ -298,7 +340,7 @@ msgstr ""
 #: application/view/common/advanced-search/site.phtml:4
 #: application/view/common/form-row.phtml:18
 #: application/view/common/resource-values.phtml:68
-#: application/view/omeka/admin/item-set/sidebar-select.phtml:19
+#: application/view/omeka/admin/item-set/sidebar-select.phtml:21
 #: application/view/omeka/admin/item/sidebar-select.phtml:46
 msgid "Expand"
 msgstr "Рашири"
@@ -374,7 +416,7 @@ msgstr "Модул \"%s\" није у бази података за врије�
 msgid "Permission denied for the current user to %1$s the %2$s module."
 msgstr "Тренутни корисник нема дозволу да %1$s модул %2$s"
 
-#: application/src/Mvc/MvcListeners.php:498
+#: application/src/Mvc/MvcListeners.php:514
 #, php-format
 msgid ""
 "Permission denied for the current user to access the %1$s action of the %2$s"
@@ -417,7 +459,7 @@ msgid "Number of child page levels to display"
 msgstr "Број поднивоа за приказивање"
 
 #: application/src/Site/Navigation/Link/Page.php:37
-#: application/view/common/block-layout/list-of-pages.phtml:11
+#: application/view/common/block-layout/list-of-pages.phtml:12
 msgid "[Missing Page]"
 msgstr ""
 
@@ -506,13 +548,33 @@ msgstr ""
 msgid "oEmbed: URL is unreadable at %s: %s (%s)"
 msgstr ""
 
+#: application/src/Validator/RepeatableRows.php:31
+#, php-format
+msgid "The minimum number of rows is %s"
+msgstr ""
+
+#: application/src/Validator/RepeatableRows.php:34
+#, php-format
+msgid "The maximum number of rows is %s"
+msgstr ""
+
+#: application/src/Validator/RepeatableRows.php:47
+#, php-format
+msgid "Row %1$s, %2$s: %3$s"
+msgstr ""
+
 #: application/src/View/Helper/BlockShowTitleSelect.php:33
 msgid "Show attachment title"
 msgstr "Прикажи наслов прилога"
 
+#: application/src/View/Helper/Browse.php:114
+#: application/view/common/sidebar-select-quick-add.phtml:12
+msgid "Select all"
+msgstr ""
+
 #: application/src/View/Helper/CancelButton.php:14
 #: application/view/common/query-form.phtml:26
-#: application/view/omeka/admin/vocabulary/update.phtml:23
+#: application/view/omeka/admin/vocabulary/update.phtml:24
 msgid "Cancel"
 msgstr "Откажи"
 
@@ -673,11 +735,11 @@ msgstr "AND"
 #: application/view/common/search-form.phtml:15
 #: application/view/layout/layout-admin.phtml:58
 #: application/view/omeka/admin/item-set/search.phtml:13
-#: application/view/omeka/admin/item-set/sidebar-select.phtml:15
+#: application/view/omeka/admin/item-set/sidebar-select.phtml:17
 #: application/view/omeka/admin/item/search.phtml:13
 #: application/view/omeka/admin/item/sidebar-select.phtml:42
 #: application/view/omeka/admin/media/search.phtml:13
-#: application/view/omeka/admin/media/sidebar-select.phtml:12
+#: application/view/omeka/admin/media/sidebar-select.phtml:14
 #: application/view/omeka/admin/user/search.phtml:12
 #: application/view/omeka/search/index.phtml:2
 #: application/view/omeka/site/item-set/search.phtml:13
@@ -781,7 +843,7 @@ msgid "ID"
 msgstr "ID"
 
 #: application/src/View/Helper/SearchUserFilters.php:49
-#: application/view/omeka/admin/user/browse.phtml:64
+#: application/view/omeka/admin/user/browse.phtml:60
 #: application/view/omeka/admin/user/show.phtml:19
 msgid "Email"
 msgstr "Мејл"
@@ -792,7 +854,6 @@ msgid "Name"
 msgstr ""
 
 #: application/src/View/Helper/SearchUserFilters.php:59
-#: application/view/omeka/admin/user/browse.phtml:66
 #: application/view/omeka/admin/user/show.phtml:31
 #: application/view/omeka/site-admin/index/users.phtml:55
 msgid "Role"
@@ -834,21 +895,21 @@ msgstr "Максимална величина датотеке која се ш�
 #: application/view/common/query-form.phtml:23
 #: application/view/omeka/admin/asset/browse.phtml:58
 #: application/view/omeka/admin/asset/edit.phtml:10
-#: application/view/omeka/admin/item-set/browse.phtml:75
+#: application/view/omeka/admin/item-set/browse.phtml:72
 #: application/view/omeka/admin/item-set/edit.phtml:14
 #: application/view/omeka/admin/item/browse.phtml:74
 #: application/view/omeka/admin/item/edit.phtml:14
 #: application/view/omeka/admin/item/manage-media.phtml:55
-#: application/view/omeka/admin/media/browse.phtml:70
+#: application/view/omeka/admin/media/browse.phtml:67
 #: application/view/omeka/admin/resource-template/browse.phtml:55
-#: application/view/omeka/admin/user/browse.phtml:88
+#: application/view/omeka/admin/user/browse.phtml:84
 #: application/view/omeka/admin/user/edit.phtml:14
 #: application/view/omeka/admin/vocabulary/browse.phtml:43
 #: application/view/omeka/admin/vocabulary/edit.phtml:8
 #: application/view/omeka/site-admin/index/index.phtml:71
 #: application/view/omeka/site-admin/index/show.phtml:12
 #: application/view/omeka/site-admin/page/edit.phtml:11
-#: application/view/omeka/site-admin/page/index.phtml:57
+#: application/view/omeka/site-admin/page/index.phtml:59
 msgid "Edit"
 msgstr "Ажурирај"
 
@@ -898,7 +959,7 @@ msgstr ""
 #: application/view/common/advanced-search/properties.phtml:97
 #: application/view/common/advanced-search/resource-class.phtml:48
 #: application/view/common/advanced-search/resource-template.phtml:33
-#: application/view/common/data-type-wrapper.phtml:18
+#: application/view/common/data-type-wrapper.phtml:23
 #: application/view/common/media-field-wrapper.phtml:14
 #: application/view/common/value-annotation-wrapper.phtml:12
 #: application/view/omeka/admin/item/manage-media.phtml:60
@@ -973,7 +1034,7 @@ msgstr ""
 msgid "Searches for items that are assigned to this site."
 msgstr ""
 
-#: application/view/common/advanced-search/sort.phtml:45
+#: application/view/common/advanced-search/sort.phtml:44
 #: application/view/common/sort-selector.phtml:16
 msgid "Sort"
 msgstr "Сортирај"
@@ -1022,7 +1083,7 @@ msgstr "Обновити прилог"
 #: application/view/common/block-layout.phtml:58
 #: application/view/common/resource-form-templates.phtml:10
 #: application/view/common/resource-values.phtml:68
-#: application/view/omeka/admin/item-set/sidebar-select.phtml:19
+#: application/view/omeka/admin/item-set/sidebar-select.phtml:21
 #: application/view/omeka/admin/item/sidebar-select.phtml:46
 #: application/view/omeka/site-admin/page/attachment-item-options.phtml:35
 #: application/view/omeka/site-admin/page/edit.phtml:131
@@ -1083,18 +1144,20 @@ msgstr ""
 #: application/view/omeka/admin/asset/browse.phtml:108
 #: application/view/omeka/admin/asset/sidebar-select.phtml:8
 #: application/view/omeka/admin/columns/column-edit-sidebar.phtml:1
-#: application/view/omeka/admin/item-set/browse.phtml:110
-#: application/view/omeka/admin/item-set/browse.phtml:117
-#: application/view/omeka/admin/item-set/browse.phtml:135
+#: application/view/omeka/admin/item-set/browse.phtml:107
+#: application/view/omeka/admin/item-set/browse.phtml:114
+#: application/view/omeka/admin/item-set/browse.phtml:132
+#: application/view/omeka/admin/item-set/sidebar-select.phtml:12
 #: application/view/omeka/admin/item/browse.phtml:109
 #: application/view/omeka/admin/item/browse.phtml:116
 #: application/view/omeka/admin/item/browse.phtml:134
 #: application/view/omeka/admin/item/manage-media.phtml:82
 #: application/view/omeka/admin/item/sidebar-select.phtml:12
 #: application/view/omeka/admin/item/sidebar-select.phtml:27
-#: application/view/omeka/admin/media/browse.phtml:105
-#: application/view/omeka/admin/media/browse.phtml:113
-#: application/view/omeka/admin/media/browse.phtml:131
+#: application/view/omeka/admin/media/browse.phtml:102
+#: application/view/omeka/admin/media/browse.phtml:110
+#: application/view/omeka/admin/media/browse.phtml:128
+#: application/view/omeka/admin/media/sidebar-select.phtml:9
 #: application/view/omeka/admin/module/browse.phtml:158
 #: application/view/omeka/admin/query/sidebar-edit.phtml:3
 #: application/view/omeka/admin/query/sidebar-preview.phtml:1
@@ -1102,9 +1165,9 @@ msgstr ""
 #: application/view/omeka/admin/resource-template/form.phtml:43
 #: application/view/omeka/admin/resource-template/form.phtml:52
 #: application/view/omeka/admin/resource-template/show.phtml:73
-#: application/view/omeka/admin/user/browse.phtml:124
-#: application/view/omeka/admin/user/browse.phtml:133
-#: application/view/omeka/admin/user/browse.phtml:151
+#: application/view/omeka/admin/user/browse.phtml:119
+#: application/view/omeka/admin/user/browse.phtml:128
+#: application/view/omeka/admin/user/browse.phtml:146
 #: application/view/omeka/admin/vocabulary/browse.phtml:76
 #: application/view/omeka/admin/vocabulary/classes.phtml:53
 #: application/view/omeka/admin/vocabulary/properties.phtml:54
@@ -1114,7 +1177,7 @@ msgstr ""
 #: application/view/omeka/site-admin/page/edit.phtml:107
 #: application/view/omeka/site-admin/page/edit.phtml:114
 #: application/view/omeka/site-admin/page/edit.phtml:125
-#: application/view/omeka/site-admin/page/index.phtml:79
+#: application/view/omeka/site-admin/page/index.phtml:81
 msgid "Close"
 msgstr "Затвори"
 
@@ -1214,7 +1277,7 @@ msgid "Collapse group"
 msgstr ""
 
 #: application/view/common/block-layout/item-with-metadata.phtml:19
-#: application/view/common/cross-site-search/results.phtml:70
+#: application/view/common/cross-site-search/results.phtml:73
 #: application/view/common/data-type/resource.phtml:30
 #: application/view/common/item-set-selector.phtml:11
 #: application/view/common/resource-page-block-layout/item-sets.phtml:9
@@ -1237,13 +1300,12 @@ msgstr "Скупови објеката"
 #: application/view/omeka/admin/item-set/show.phtml:74
 #: application/view/omeka/admin/item/show.phtml:96
 #: application/view/omeka/admin/media/show.phtml:58
-#: application/view/omeka/admin/user/browse.phtml:67
-#: application/view/omeka/site-admin/page/index.phtml:26
+#: application/view/omeka/site-admin/page/index.phtml:27
 msgid "Created"
 msgstr ""
 
 #: application/view/common/block-layout/page-date-time.phtml:19
-#: application/view/omeka/site-admin/page/index.phtml:26
+#: application/view/omeka/site-admin/page/index.phtml:28
 msgid "Modified"
 msgstr ""
 
@@ -1266,6 +1328,9 @@ msgid "Ascending"
 msgstr "Растуће"
 
 #: application/view/common/columns-form.phtml:16
+#: application/view/common/repeatable-form.phtml:62
+#: application/view/common/repeatable-form.phtml:63
+#: application/view/common/repeatable-form.phtml:65
 #: application/view/omeka/admin/item/add.phtml:13
 #: application/view/omeka/admin/resource-template/add.phtml:15
 #: application/view/omeka/admin/user/add.phtml:13
@@ -1283,47 +1348,54 @@ msgstr "Додај"
 msgid "Reset"
 msgstr ""
 
-#: application/view/common/cross-site-search/item-results.phtml:3
+#: application/view/common/cross-site-search/fulltext-form.phtml:6
+#: application/view/common/navigation-link-form/browse.phtml:17
+#: application/view/common/search-form.phtml:17
+#: application/view/layout/layout-admin.phtml:60
+msgid "Query"
+msgstr "Упит"
+
+#: application/view/common/cross-site-search/item-results.phtml:6
 #: application/view/omeka/search/items-advanced.phtml:2
 #: application/view/omeka/site/item/search.phtml:6
 msgid "Advanced item search"
 msgstr "Напредна претрага обвјеката"
 
-#: application/view/common/cross-site-search/item-results.phtml:8
+#: application/view/common/cross-site-search/item-results.phtml:11
 #, php-format
 msgid "Item results for \"%s\""
 msgstr ""
 
-#: application/view/common/cross-site-search/item-set-results.phtml:3
+#: application/view/common/cross-site-search/item-set-results.phtml:6
 #: application/view/omeka/search/item-sets-advanced.phtml:2
 msgid "Advanced item set search"
 msgstr ""
 
-#: application/view/common/cross-site-search/item-set-results.phtml:8
+#: application/view/common/cross-site-search/item-set-results.phtml:11
 #, php-format
 msgid "Item set results for \"%s\""
 msgstr ""
 
-#: application/view/common/cross-site-search/results.phtml:6
+#: application/view/common/cross-site-search/results.phtml:7
 #: application/view/omeka/site/index/search.phtml:12
 #, php-format
 msgid "Search results for “%s”"
 msgstr ""
 
-#: application/view/common/cross-site-search/results.phtml:13
+#: application/view/common/cross-site-search/results.phtml:14
 #: application/view/common/resource-page-block-layout/site-pages.phtml:8
 msgid "Site pages"
 msgstr ""
 
-#: application/view/common/cross-site-search/results.phtml:24
-#: application/view/common/cross-site-search/results.phtml:55
-#: application/view/common/cross-site-search/results.phtml:85
+#: application/view/common/cross-site-search/results.phtml:25
+#: application/view/common/cross-site-search/results.phtml:58
+#: application/view/common/cross-site-search/results.phtml:90
 #: application/view/omeka/site/index/search.phtml:52
 #, php-format
 msgid "View all results (%s total)"
 msgstr ""
 
-#: application/view/common/cross-site-search/results.phtml:97
+#: application/view/common/cross-site-search/results.phtml:102
 #: application/view/omeka/site/index/search.phtml:15
 msgid "No result found"
 msgstr ""
@@ -1344,17 +1416,6 @@ msgid "Value to be removed"
 msgstr "Вриједност коју треба уклонити"
 
 #: application/view/common/data-type-wrapper.phtml:19
-#: application/view/common/value-annotation-wrapper.phtml:13
-#: application/view/omeka/admin/item/manage-media.phtml:64
-#: application/view/omeka/admin/resource-template/show-property-row.phtml:42
-msgid "Restore value"
-msgstr "Обновити вриједност"
-
-#: application/view/common/data-type-wrapper.phtml:21
-msgid "More actions"
-msgstr ""
-
-#: application/view/common/data-type-wrapper.phtml:24
 #: application/view/common/media-field-wrapper.phtml:10
 #: application/view/common/value-annotation-wrapper.phtml:14
 #: application/view/omeka/admin/item-set/form.phtml:43
@@ -1368,10 +1429,17 @@ msgstr ""
 msgid "Make private"
 msgstr "Постави као приватно"
 
-#: application/view/common/data-type-wrapper.phtml:27
+#: application/view/common/data-type-wrapper.phtml:22
 #: application/view/common/value-annotation-sidebar.phtml:6
 msgid "Annotate value"
 msgstr ""
+
+#: application/view/common/data-type-wrapper.phtml:24
+#: application/view/common/value-annotation-wrapper.phtml:13
+#: application/view/omeka/admin/item/manage-media.phtml:64
+#: application/view/omeka/admin/resource-template/show-property-row.phtml:42
+msgid "Restore value"
+msgstr "Обновити вриједност"
 
 #: application/view/common/data-type/literal.phtml:5
 #: application/view/common/data-type/uri.phtml:5
@@ -1463,11 +1531,11 @@ msgid "%s with \"%s: %s\""
 msgstr ""
 
 #: application/view/common/linked-resources.phtml:79
-#: application/view/omeka/admin/item-set/browse.phtml:54
+#: application/view/omeka/admin/item-set/browse.phtml:52
 #: application/view/omeka/admin/item/browse.phtml:54
 #: application/view/omeka/admin/item/manage-item-sets.phtml:39
 #: application/view/omeka/admin/item/manage-sites.phtml:58
-#: application/view/omeka/admin/media/browse.phtml:49
+#: application/view/omeka/admin/media/browse.phtml:47
 #: application/view/omeka/site-admin/index/index.phtml:49
 #: application/view/omeka/site-admin/index/resources.phtml:66
 #: application/view/omeka/site-admin/index/show.phtml:26
@@ -1484,12 +1552,6 @@ msgstr ""
 #: application/view/common/navigation-link-form/url.phtml:8
 msgid "Type"
 msgstr "Тип"
-
-#: application/view/common/navigation-link-form/browse.phtml:17
-#: application/view/common/search-form.phtml:17
-#: application/view/layout/layout-admin.phtml:60
-msgid "Query"
-msgstr "Упит"
 
 #: application/view/common/navigation-link-form/page.phtml:14
 #: application/view/common/pagination.phtml:18
@@ -1570,6 +1632,10 @@ msgstr "Додај текстуалну вриједност"
 #: application/view/common/property-form-batch-edit.phtml:40
 #: application/view/common/property-form-batch-edit.phtml:55
 #: application/view/common/property-form-batch-edit.phtml:86
+#: application/view/common/repeatable-form.phtml:40
+#: application/view/common/repeatable-form.phtml:41
+#: application/view/common/repeatable-form.phtml:57
+#: application/view/common/repeatable-form.phtml:58
 msgid "Remove"
 msgstr "Уклони"
 
@@ -1669,19 +1735,19 @@ msgstr "Изабери ресурс"
 
 #: application/view/common/resource-values.phtml:65
 #: application/view/common/sidebar-pagelist.phtml:26
-#: application/view/omeka/admin/item-set/browse.phtml:68
+#: application/view/omeka/admin/item-set/browse.phtml:65
 #: application/view/omeka/admin/item-set/show-details.phtml:18
 #: application/view/omeka/admin/item-set/show.phtml:83
 #: application/view/omeka/admin/item/browse.phtml:67
 #: application/view/omeka/admin/item/show-details.phtml:18
 #: application/view/omeka/admin/item/show.phtml:67
-#: application/view/omeka/admin/media/browse.phtml:63
+#: application/view/omeka/admin/media/browse.phtml:60
 #: application/view/omeka/admin/media/show-details.phtml:64
 #: application/view/omeka/admin/media/show.phtml:50
 #: application/view/omeka/admin/resource-template/form.phtml:90
 #: application/view/omeka/site-admin/index/index.phtml:59
 #: application/view/omeka/site-admin/index/navigation.phtml:62
-#: application/view/omeka/site-admin/page/index.phtml:42
+#: application/view/omeka/site-admin/page/index.phtml:44
 msgid "Private"
 msgstr "Приватно"
 
@@ -1718,7 +1784,7 @@ msgstr "Брзо додавање"
 
 #: application/view/common/sidebar-select-quick-add.phtml:5
 #: application/view/common/sidebar-select-quick-add.phtml:14
-#: application/view/omeka/admin/user/browse.phtml:81
+#: application/view/omeka/admin/user/browse.phtml:77
 msgid "Inactive"
 msgstr ""
 
@@ -1728,13 +1794,6 @@ msgstr ""
 
 #: application/view/common/sidebar-select-quick-add.phtml:9
 msgid "Quick add checkboxes are now hidden."
-msgstr ""
-
-#: application/view/common/sidebar-select-quick-add.phtml:12
-#: application/view/omeka/admin/item-set/browse.phtml:53
-#: application/view/omeka/admin/item/browse.phtml:54
-#: application/view/omeka/admin/media/browse.phtml:48
-msgid "Select all"
 msgstr ""
 
 #: application/view/common/sidebar-select-quick-add.phtml:17
@@ -2024,15 +2083,15 @@ msgstr "Власник"
 
 #: application/view/omeka/admin/asset/browse.phtml:66
 #: application/view/omeka/admin/asset/edit.phtml:6
-#: application/view/omeka/admin/item-set/browse.phtml:83
+#: application/view/omeka/admin/item-set/browse.phtml:80
 #: application/view/omeka/admin/item-set/edit.phtml:6
 #: application/view/omeka/admin/item/browse.phtml:82
 #: application/view/omeka/admin/item/edit.phtml:6
-#: application/view/omeka/admin/media/browse.phtml:78
+#: application/view/omeka/admin/media/browse.phtml:75
 #: application/view/omeka/admin/media/edit.phtml:65
 #: application/view/omeka/admin/resource-template/browse.phtml:62
 #: application/view/omeka/admin/resource-template/form.phtml:13
-#: application/view/omeka/admin/user/browse.phtml:95
+#: application/view/omeka/admin/user/browse.phtml:91
 #: application/view/omeka/admin/user/edit.phtml:40
 #: application/view/omeka/admin/vocabulary/browse.phtml:50
 #: application/view/omeka/admin/vocabulary/edit.phtml:13
@@ -2044,13 +2103,13 @@ msgid "Delete"
 msgstr "Обриши"
 
 #: application/view/omeka/admin/asset/browse.phtml:73
-#: application/view/omeka/admin/item-set/browse.phtml:90
+#: application/view/omeka/admin/item-set/browse.phtml:87
 #: application/view/omeka/admin/item/browse.phtml:89
-#: application/view/omeka/admin/media/browse.phtml:85
+#: application/view/omeka/admin/media/browse.phtml:82
 #: application/view/omeka/admin/resource-template/browse.phtml:68
 #: application/view/omeka/admin/resource-template/show-property-row.phtml:28
 #: application/view/omeka/admin/resource-template/show.phtml:46
-#: application/view/omeka/admin/user/browse.phtml:102
+#: application/view/omeka/admin/user/browse.phtml:98
 #: application/view/omeka/admin/vocabulary/browse.phtml:57
 #: application/view/omeka/admin/vocabulary/classes.phtml:38
 #: application/view/omeka/admin/vocabulary/properties.phtml:39
@@ -2253,22 +2312,22 @@ msgstr "Обриши све"
 msgid "Go"
 msgstr "Крени"
 
-#: application/view/omeka/admin/item-set/browse.phtml:64
+#: application/view/omeka/admin/item-set/browse.phtml:61
 #: application/view/omeka/admin/item-set/sidebar-select.phtml:11
 msgid "Select item set"
 msgstr "Изабери скупо података"
 
-#: application/view/omeka/admin/item-set/browse.phtml:121
-#: application/view/omeka/admin/item-set/browse.phtml:139
+#: application/view/omeka/admin/item-set/browse.phtml:118
+#: application/view/omeka/admin/item-set/browse.phtml:136
 msgid "Delete item sets"
 msgstr "Обриши скупове објеката"
 
-#: application/view/omeka/admin/item-set/browse.phtml:122
+#: application/view/omeka/admin/item-set/browse.phtml:119
 msgid "Are you sure you would like to delete the selected item sets?"
 msgstr "Да ли сте сигурни да желите обрисати изабрани скуп објеката?"
 
-#: application/view/omeka/admin/item-set/browse.phtml:124
-#: application/view/omeka/admin/item-set/browse.phtml:142
+#: application/view/omeka/admin/item-set/browse.phtml:121
+#: application/view/omeka/admin/item-set/browse.phtml:139
 #, php-format
 msgid ""
 "%1$s: this action will permanently delete %2$s item sets and cannot be "
@@ -2277,18 +2336,18 @@ msgstr ""
 "%1$s: ова акција ће трајно обрисати %2$s скупова података и не може бити "
 "поништена."
 
-#: application/view/omeka/admin/item-set/browse.phtml:125
-#: application/view/omeka/admin/item-set/browse.phtml:143
+#: application/view/omeka/admin/item-set/browse.phtml:122
+#: application/view/omeka/admin/item-set/browse.phtml:140
 #: application/view/omeka/admin/item/browse.phtml:124
 #: application/view/omeka/admin/item/browse.phtml:142
-#: application/view/omeka/admin/media/browse.phtml:121
-#: application/view/omeka/admin/media/browse.phtml:139
-#: application/view/omeka/admin/user/browse.phtml:141
-#: application/view/omeka/admin/user/browse.phtml:159
+#: application/view/omeka/admin/media/browse.phtml:118
+#: application/view/omeka/admin/media/browse.phtml:136
+#: application/view/omeka/admin/user/browse.phtml:136
+#: application/view/omeka/admin/user/browse.phtml:154
 msgid "Warning"
 msgstr "Упозорење"
 
-#: application/view/omeka/admin/item-set/browse.phtml:140
+#: application/view/omeka/admin/item-set/browse.phtml:137
 msgid ""
 "Are you sure you would like to delete all item sets on all pages of this "
 "result?"
@@ -2296,14 +2355,14 @@ msgstr ""
 "Да ли сте сигурни да желите обрисати све скупове објеката на свим страницама"
 " овог резултата."
 
-#: application/view/omeka/admin/item-set/browse.phtml:146
+#: application/view/omeka/admin/item-set/browse.phtml:143
 #: application/view/omeka/admin/item/browse.phtml:145
-#: application/view/omeka/admin/media/browse.phtml:142
-#: application/view/omeka/admin/user/browse.phtml:162
+#: application/view/omeka/admin/media/browse.phtml:139
+#: application/view/omeka/admin/user/browse.phtml:157
 msgid "Are you sure?"
 msgstr "Да ли сте сигурни"
 
-#: application/view/omeka/admin/item-set/browse.phtml:180
+#: application/view/omeka/admin/item-set/browse.phtml:177
 msgid "Omeka could not find any item sets."
 msgstr "Omeka не може пронаћи ниједан скуп објеката."
 
@@ -2312,7 +2371,7 @@ msgstr "Omeka не може пронаћи ниједан скуп објека�
 #: application/view/omeka/admin/item/edit.phtml:22
 #: application/view/omeka/admin/media/edit.phtml:68
 #: application/view/omeka/admin/resource-template/edit.phtml:15
-#: application/view/omeka/admin/setting/browse.phtml:11
+#: application/view/omeka/admin/setting/browse.phtml:12
 #: application/view/omeka/admin/user/batch-edit.phtml:19
 #: application/view/omeka/admin/user/edit.phtml:19
 #: application/view/omeka/admin/vocabulary/edit.phtml:15
@@ -2394,22 +2453,22 @@ msgstr "Погледај објекте"
 msgid "No resources link to this item set."
 msgstr ""
 
-#: application/view/omeka/admin/item-set/sidebar-select.phtml:19
+#: application/view/omeka/admin/item-set/sidebar-select.phtml:21
 #: application/view/omeka/admin/item/sidebar-select.phtml:46
 msgid "Filter search"
 msgstr "Филтер  претраге"
 
-#: application/view/omeka/admin/item-set/sidebar-select.phtml:36
+#: application/view/omeka/admin/item-set/sidebar-select.phtml:38
 msgid "Filter by item set ID"
 msgstr ""
 
-#: application/view/omeka/admin/item-set/sidebar-select.phtml:70
+#: application/view/omeka/admin/item-set/sidebar-select.phtml:72
 #: application/view/omeka/admin/item/browse.phtml:184
 #: application/view/omeka/admin/item/sidebar-select.phtml:118
 msgid "Omeka could not find any items."
 msgstr "Omeka не може пронаћи ниједан објекат."
 
-#: application/view/omeka/admin/item-set/sidebar-select.phtml:76
+#: application/view/omeka/admin/item-set/sidebar-select.phtml:78
 #: application/view/omeka/admin/item/sidebar-select.phtml:123
 msgid "Add selected"
 msgstr ""
@@ -2623,34 +2682,34 @@ msgstr ""
 msgid "You are editing %s media."
 msgstr ""
 
-#: application/view/omeka/admin/media/browse.phtml:59
+#: application/view/omeka/admin/media/browse.phtml:56
 #: application/view/omeka/admin/media/sidebar-select.phtml:8
 msgid "Select media"
 msgstr "Изабери медију"
 
-#: application/view/omeka/admin/media/browse.phtml:117
-#: application/view/omeka/admin/media/browse.phtml:135
+#: application/view/omeka/admin/media/browse.phtml:114
+#: application/view/omeka/admin/media/browse.phtml:132
 msgid "Delete media"
 msgstr ""
 
-#: application/view/omeka/admin/media/browse.phtml:118
+#: application/view/omeka/admin/media/browse.phtml:115
 msgid "Are you sure you would like to delete the selected media?"
 msgstr ""
 
-#: application/view/omeka/admin/media/browse.phtml:120
-#: application/view/omeka/admin/media/browse.phtml:138
+#: application/view/omeka/admin/media/browse.phtml:117
+#: application/view/omeka/admin/media/browse.phtml:135
 #, php-format
 msgid ""
 "%1$s: this action will permanently delete %2$s media and cannot be undone."
 msgstr ""
 
-#: application/view/omeka/admin/media/browse.phtml:136
+#: application/view/omeka/admin/media/browse.phtml:133
 msgid ""
 "Are you sure you would like to delete all media on all pages of this result?"
 msgstr ""
 
-#: application/view/omeka/admin/media/browse.phtml:176
-#: application/view/omeka/admin/media/sidebar-select.phtml:38
+#: application/view/omeka/admin/media/browse.phtml:173
+#: application/view/omeka/admin/media/sidebar-select.phtml:40
 msgid "Omeka could not find any media."
 msgstr ""
 
@@ -2930,7 +2989,7 @@ msgstr "Извоз"
 msgid "Edit resource template"
 msgstr "Ажурирај шаблон ресурса"
 
-#: application/view/omeka/admin/setting/browse.phtml:7
+#: application/view/omeka/admin/setting/browse.phtml:8
 msgid "Global settings"
 msgstr "Глобална подешавања"
 
@@ -2977,35 +3036,35 @@ msgstr ""
 msgid "Add new user"
 msgstr "Додај новог корисника"
 
-#: application/view/omeka/admin/user/browse.phtml:137
-#: application/view/omeka/admin/user/browse.phtml:155
+#: application/view/omeka/admin/user/browse.phtml:132
+#: application/view/omeka/admin/user/browse.phtml:150
 msgid "Delete users"
 msgstr ""
 
-#: application/view/omeka/admin/user/browse.phtml:138
+#: application/view/omeka/admin/user/browse.phtml:133
 msgid "Are you sure you would like to delete the selected users?"
 msgstr ""
 
-#: application/view/omeka/admin/user/browse.phtml:140
+#: application/view/omeka/admin/user/browse.phtml:135
 #, php-format
 msgid ""
 "%1$s: this action will permanently delete %2$s users and cannot be undone."
 msgstr ""
 
-#: application/view/omeka/admin/user/browse.phtml:156
+#: application/view/omeka/admin/user/browse.phtml:151
 msgid ""
 "Are you sure you would like to delete all users (except yourself) on all "
 "pages of this result?"
 msgstr ""
 
-#: application/view/omeka/admin/user/browse.phtml:158
+#: application/view/omeka/admin/user/browse.phtml:153
 #, php-format
 msgid ""
 "%1$s: this action will permanently delete %2$s users (except yourself) and "
 "cannot be undone."
 msgstr ""
 
-#: application/view/omeka/admin/user/browse.phtml:197
+#: application/view/omeka/admin/user/browse.phtml:192
 msgid "Omeka could not find any users."
 msgstr "Omeka не може пронаћи ниједног корисника."
 
@@ -3046,7 +3105,7 @@ msgstr "Приказани назив"
 #: application/view/omeka/admin/vocabulary/edit.phtml:8
 #: application/view/omeka/admin/vocabulary/import.phtml:8
 #: application/view/omeka/admin/vocabulary/properties.phtml:7
-#: application/view/omeka/admin/vocabulary/update.phtml:20
+#: application/view/omeka/admin/vocabulary/update.phtml:21
 msgid "Vocabularies"
 msgstr "Ријечници"
 
@@ -3097,11 +3156,11 @@ msgstr "Нови ријечник"
 msgid "This vocabulary has no properties."
 msgstr "Овај ријечник нема особине."
 
-#: application/view/omeka/admin/vocabulary/update.phtml:20
+#: application/view/omeka/admin/vocabulary/update.phtml:21
 msgid "Update"
 msgstr "Измјена"
 
-#: application/view/omeka/admin/vocabulary/update.phtml:24
+#: application/view/omeka/admin/vocabulary/update.phtml:25
 msgid "Accept changes"
 msgstr "Прихвати измјене"
 
@@ -3474,11 +3533,11 @@ msgstr "Додај нову страницу"
 msgid "Slug"
 msgstr ""
 
-#: application/view/omeka/site-admin/page/index.phtml:51
+#: application/view/omeka/site-admin/page/index.phtml:53
 msgid "View public page"
 msgstr ""
 
-#: application/view/omeka/site-admin/page/index.phtml:63
+#: application/view/omeka/site-admin/page/index.phtml:65
 msgid "Delete page"
 msgstr "ОБриши страницу"
 
@@ -3504,7 +3563,7 @@ msgid "No pages found"
 msgstr ""
 
 #: application/view/omeka/admin/item/sidebar-select.phtml:59
-#: application/view/omeka/admin/item-set/sidebar-select.phtml:32
+#: application/view/omeka/admin/item-set/sidebar-select.phtml:34
 msgid "Filter by class"
 msgstr "Филтар по класи"
 
@@ -3541,12 +3600,12 @@ msgstr ""
 msgid "Select sort by…"
 msgstr ""
 
-#: application/view/common/advanced-search/sort.phtml:36
+#: application/view/common/advanced-search/sort.phtml:35
 msgid "Select sort order…"
 msgstr ""
 
 #: application/view/common/property-form-batch-edit.phtml:102
-#: application/src/Form/ResourceBatchUpdateForm.php:228
+#: application/src/Form/ResourceBatchUpdateForm.php:229
 msgid "Select properties"
 msgstr ""
 
@@ -3558,66 +3617,76 @@ msgstr "Потврдите брисање"
 msgid "Site admin"
 msgstr ""
 
-#: application/config/module.config.php:728
+#: application/config/module.config.php:754
 msgid "Owner email"
 msgstr ""
 
-#: application/config/module.config.php:734
-#: application/config/module.config.php:753
-#: application/config/module.config.php:759
+#: application/config/module.config.php:760
+#: application/config/module.config.php:779
+#: application/config/module.config.php:785
+#: application/src/ColumnType/ItemCount.php:11
 msgid "Item count"
 msgstr ""
 
-#: application/config/module.config.php:746
+#: application/config/module.config.php:772
 msgid "Resource class count"
 msgstr ""
 
-#: application/config/module.config.php:747
+#: application/config/module.config.php:773
 msgid "Property count"
 msgstr ""
 
-#: application/config/module.config.php:947
+#: application/config/module.config.php:973
 msgid "Something went wrong"
 msgstr "Нешто није у реду"
 
-#: application/config/module.config.php:952
+#: application/config/module.config.php:978
 msgid "You have unsaved changes."
 msgstr "Имате несачуване промене."
 
-#: application/config/module.config.php:953
+#: application/config/module.config.php:979
 msgid "Restore item set"
 msgstr "Обнови скуп објеката"
 
-#: application/config/module.config.php:954
+#: application/config/module.config.php:980
 msgid "Close icon set"
 msgstr "Затвори скуп икона"
 
-#: application/config/module.config.php:955
+#: application/config/module.config.php:981
 msgid "Open icon set"
 msgstr "Отвори скуп икона"
 
-#: application/config/module.config.php:957
+#: application/config/module.config.php:983
 msgid "Failed loading resource template from API"
 msgstr "Учитавање шаблона ресурса из API-ја није усјело"
 
-#: application/config/module.config.php:958
+#: application/config/module.config.php:984
 msgid "Restore property"
 msgstr "Обнови својство"
 
-#: application/config/module.config.php:960
+#: application/config/module.config.php:986
 msgid "Please enter a valid language tag"
 msgstr "Молимо унесите исправну ознаку језика"
 
-#: application/config/module.config.php:962
+#: application/config/module.config.php:988
 msgid "Description"
 msgstr "Опис"
 
-#: application/config/module.config.php:963
+#: application/config/module.config.php:989
 msgid "Unknown block layout"
 msgstr ""
 
-#: application/config/module.config.php:964
+#: application/config/module.config.php:990
 msgid "Required field must be completed"
+msgstr ""
+
+#: application/config/module.config.php:992
+msgid "Edit annotations"
+msgstr ""
+
+#: application/src/Stdlib/RdfImporter.php:327
+#: application/src/Stdlib/RdfImporter.php:330
+msgid "Could not load vocabulary from URL."
 msgstr ""
 
 #: application/src/Stdlib/Cli.php:105 application/src/Stdlib/Cli.php:160
@@ -3667,53 +3736,65 @@ msgid ""
 "version %2$s."
 msgstr ""
 
-#: application/src/Form/InstallationForm.php:19
+#: application/src/Form/InstallationForm.php:20
 msgid "Create the first user"
 msgstr "Креирај првог корисника"
 
-#: application/src/Form/InstallationForm.php:52
+#: application/src/Form/InstallationForm.php:53
 msgid "Confirm email"
 msgstr "Потврдите мејл"
 
-#: application/src/Form/InstallationForm.php:80
-#: application/src/Form/SettingForm.php:136
+#: application/src/Form/InstallationForm.php:81
+#: application/src/Form/SettingForm.php:174
+msgid "Server URL"
+msgstr ""
+
+#: application/src/Form/InstallationForm.php:82
+#: application/src/Form/SettingForm.php:175
+msgid ""
+"Server URL for the installation. The URL will be autodetected if left blank,"
+" but this can be less secure."
+msgstr ""
+
+#: application/src/Form/InstallationForm.php:93
+#: application/src/Form/SettingForm.php:143
 msgid "Installation title"
 msgstr "Наслов инсталације"
 
-#: application/src/Form/InstallationForm.php:98
-#: application/src/Form/SettingForm.php:152
+#: application/src/Form/InstallationForm.php:111
+#: application/src/Form/SettingForm.php:159
 msgid "Time zone"
 msgstr "Временска зона"
 
-#: application/src/Form/InstallationForm.php:112
-#: application/src/Form/SettingForm.php:167
+#: application/src/Form/InstallationForm.php:125
+#: application/src/Form/SettingForm.php:188
 #: application/src/Form/SiteSettingsForm.php:151
 #: application/src/Form/UserForm.php:142
 msgid "Locale"
 msgstr "Локал"
 
-#: application/src/Form/InstallationForm.php:128
+#: application/src/Form/InstallationForm.php:141
 msgid "The emails did not match"
 msgstr "Мејлови нису идентични"
 
-#: application/src/Form/ResourceForm.php:39
+#: application/src/Form/ResourceForm.php:43
 #: application/src/Form/ResourceBatchUpdateForm.php:75
 #: application/src/Form/UserForm.php:157
 #: application/src/Form/ItemStubForm.php:68
 msgid "Select a template"
 msgstr "Изабери шаблон"
 
-#: application/src/Form/ResourceForm.php:44
+#: application/src/Form/ResourceForm.php:48
 msgid "A pre-defined template for resource creation."
 msgstr "Предефинисани шаблон за креирање ресурса."
 
-#: application/src/Form/ResourceForm.php:64
+#: application/src/Form/ResourceForm.php:68
 #: application/src/Form/ResourceBatchUpdateForm.php:98
 #: application/src/Form/ItemStubForm.php:81
 msgid "Select a class"
 msgstr "Изабери класу"
 
-#: application/src/Form/ResourceForm.php:68
+#: application/src/Form/ResourceForm.php:72
 msgid ""
 "A type for the resource. Different types have different default properties "
 "attached to them."
@@ -3721,7 +3802,7 @@ msgstr ""
 "Тип за ресурс. Различити типови имају различита подразумевана својства "
 "везана за њих."
 
-#: application/src/Form/ResourceForm.php:78
+#: application/src/Form/ResourceForm.php:82
 msgid ""
 "Omeka S automatically selects a thumbnail from among attached media for a "
 "resource. You may use an image of your choice instead by choosing an asset "
@@ -3798,96 +3879,97 @@ msgstr ""
 msgid "Add to site permission as"
 msgstr ""
 
-#: application/src/Form/SettingForm.php:108
+#: application/src/Form/SettingForm.php:115
 #: application/src/Form/SiteSettingsForm.php:32
 msgid "General"
 msgstr "Генерално"
 
-#: application/src/Form/SettingForm.php:109
+#: application/src/Form/SettingForm.php:116
 msgid "Display"
 msgstr ""
 
-#: application/src/Form/SettingForm.php:110
+#: application/src/Form/SettingForm.php:117
 msgid "Editing"
 msgstr ""
 
-#: application/src/Form/SettingForm.php:112
+#: application/src/Form/SettingForm.php:119
 msgid "Security"
 msgstr "Сигурност"
 
-#: application/src/Form/SettingForm.php:122
+#: application/src/Form/SettingForm.php:129
 msgid "Administrator email"
 msgstr "Администраторов мејл"
 
-#: application/src/Form/SettingForm.php:168
+#: application/src/Form/SettingForm.php:189
 #: application/src/Form/UserForm.php:143
 msgid "Global locale/language code for all interfaces."
 msgstr "Код глобалног локала/језика за све интерфејсе. "
 
-#: application/src/Form/SettingForm.php:182
+#: application/src/Form/SettingForm.php:203
 msgid "Enable version notifications"
 msgstr ""
 
-#: application/src/Form/SettingForm.php:183
+#: application/src/Form/SettingForm.php:204
 msgid ""
 "Enable notifications when a new version of Omeka S, modules, or themes are "
 "available."
 msgstr ""
 
-#: application/src/Form/SettingForm.php:196
+#: application/src/Form/SettingForm.php:217
 msgid "Disable JSON-LD @reverse"
 msgstr ""
 
-#: application/src/Form/SettingForm.php:197
+#: application/src/Form/SettingForm.php:218
 msgid "Disable JSON-LD reverse properties in the API output for resources."
 msgstr ""
 
-#: application/src/Form/SettingForm.php:210
+#: application/src/Form/SettingForm.php:231
 #: application/src/Form/SiteSettingsForm.php:119
 msgid "Favicon"
 msgstr ""
 
-#: application/src/Form/SettingForm.php:225
+#: application/src/Form/SettingForm.php:246
 #: application/src/Form/SiteSettingsForm.php:207
 msgid "Results per page"
 msgstr "Резултата по страници"
 
-#: application/src/Form/SettingForm.php:226
+#: application/src/Form/SettingForm.php:247
 msgid "The maximum number of results per page on browse pages."
 msgstr "Максималан број резултата по страници на страницама за претраживање."
 
-#: application/src/Form/SettingForm.php:240
+#: application/src/Form/SettingForm.php:261
 #: application/src/Form/SiteSettingsForm.php:286
 msgid "Property label information"
 msgstr ""
 
-#: application/src/Form/SettingForm.php:241
+#: application/src/Form/SettingForm.php:262
 #: application/src/Form/SiteSettingsForm.php:287
 msgid "The additional information that accompanies labels on resource pages."
 msgstr "Додатне информације које прате етикете на страницама ресурса."
 
-#: application/src/Form/SettingForm.php:243
+#: application/src/Form/SettingForm.php:264
+#: application/src/Form/SettingForm.php:486
 #: application/src/Form/SiteSettingsForm.php:289
 #: application/src/Site/BlockLayout/PageDateTime.php:44
 #: application/src/Site/BlockLayout/PageDateTime.php:58
 msgid "None"
 msgstr "Ниједан"
 
-#: application/src/Form/SettingForm.php:244
+#: application/src/Form/SettingForm.php:265
 #: application/src/Form/SiteSettingsForm.php:290
 msgid "Show Vocabulary"
 msgstr "Прикажи ријечник"
 
-#: application/src/Form/SettingForm.php:245
+#: application/src/Form/SettingForm.php:266
 #: application/src/Form/SiteSettingsForm.php:291
 msgid "Show Term"
 msgstr ""
 
-#: application/src/Form/SettingForm.php:259
+#: application/src/Form/SettingForm.php:280
 msgid "Default site"
 msgstr "Подразумијевани сајт"
 
-#: application/src/Form/SettingForm.php:260
+#: application/src/Form/SettingForm.php:281
 msgid ""
 "Select which site should appear when users go to the front page of the "
 "installation."
@@ -3895,16 +3977,16 @@ msgstr ""
 "Изаберите сајт који ће се појавити када корисници иду на почетну страницу "
 "инсталације."
 
-#: application/src/Form/SettingForm.php:265
+#: application/src/Form/SettingForm.php:286
 msgid "No default (show index of sites)"
 msgstr ""
 
-#: application/src/Form/SettingForm.php:277
+#: application/src/Form/SettingForm.php:298
 #: application/src/Form/SiteSettingsForm.php:106
 msgid "Disable JSON-LD embed"
 msgstr ""
 
-#: application/src/Form/SettingForm.php:278
+#: application/src/Form/SettingForm.php:299
 #: application/src/Form/SiteSettingsForm.php:107
 msgid ""
 "By default, Omeka embeds JSON-LD in resource browse and show pages for the "
@@ -3912,100 +3994,106 @@ msgid ""
 "embedding."
 msgstr ""
 
-#: application/src/Form/SettingForm.php:291
+#: application/src/Form/SettingForm.php:312
 msgid "Set default item visibility to private"
 msgstr ""
 
-#: application/src/Form/SettingForm.php:295
+#: application/src/Form/SettingForm.php:316
 msgid "Set default item set visibility to private"
 msgstr ""
 
-#: application/src/Form/SettingForm.php:299
+#: application/src/Form/SettingForm.php:320
 msgid "Set default site visibility to private"
 msgstr ""
 
-#: application/src/Form/SettingForm.php:303
+#: application/src/Form/SettingForm.php:324
 msgid "Set default site page visibility to private"
 msgstr ""
 
-#: application/src/Form/SettingForm.php:326
+#: application/src/Form/SettingForm.php:347
 msgid "Suggested languages for values"
 msgstr ""
 
-#: application/src/Form/SettingForm.php:327
+#: application/src/Form/SettingForm.php:348
 msgid ""
 "List of languages to facilitate filling of the values in the resource form. "
 "List them one by line. The label displayed for a language may be appended "
 "with a \"=\"."
 msgstr ""
 
-#: application/src/Form/SettingForm.php:341
+#: application/src/Form/SettingForm.php:362
 msgid "Media alt text property"
 msgstr ""
 
-#: application/src/Form/SettingForm.php:342
+#: application/src/Form/SettingForm.php:363
 msgid "Media property to use as alt text if no alt text is explicitly set."
 msgstr ""
 
-#: application/src/Form/SettingForm.php:343
+#: application/src/Form/SettingForm.php:364
 msgid "[None]"
 msgstr ""
 
-#: application/src/Form/SettingForm.php:358
+#: application/src/Form/SettingForm.php:379
 msgid "Batch chunk size"
 msgstr ""
 
-#: application/src/Form/SettingForm.php:359
+#: application/src/Form/SettingForm.php:380
 msgid ""
 "Enter the size of each chunk of resources when batch editing and deleting."
 msgstr ""
 
-#: application/src/Form/SettingForm.php:374
+#: application/src/Form/SettingForm.php:395
 msgid "Index full-text search"
 msgstr ""
 
-#: application/src/Form/SettingForm.php:389
+#: application/src/Form/SettingForm.php:410
 msgid "Use HTMLPurifier"
 msgstr "Користи HTMLPurifier"
 
-#: application/src/Form/SettingForm.php:390
+#: application/src/Form/SettingForm.php:411
 msgid "Clean up user-entered HTML."
 msgstr "Очисти HTML које уносе корисници."
 
-#: application/src/Form/SettingForm.php:403
+#: application/src/Form/SettingForm.php:424
 msgid "Disable file validation"
 msgstr "Онемогући валидацију датотека"
 
-#: application/src/Form/SettingForm.php:404
+#: application/src/Form/SettingForm.php:425
 msgid "Check this to disable file media type and extension validation."
 msgstr ""
 
-#: application/src/Form/SettingForm.php:413
+#: application/src/Form/SettingForm.php:434
 msgid "Allowed media types"
 msgstr "Дозвоњени типови медија"
 
-#: application/src/Form/SettingForm.php:414
+#: application/src/Form/SettingForm.php:435
 msgid "A comma-separated list of allowed media types for file uploads."
 msgstr ""
 "Списак дозвољених типова медија за отпремање датотека одвојен зарезима."
 
-#: application/src/Form/SettingForm.php:427
+#: application/src/Form/SettingForm.php:448
 msgid "Allowed file extensions"
 msgstr "Дозвољене екстензије датотека"
 
-#: application/src/Form/SettingForm.php:428
+#: application/src/Form/SettingForm.php:449
 msgid "A comma-separated list of allowed file extensions for file uploads."
 msgstr ""
 "Списак дозвољених екстензија датотека за отпремање датотека одвојен "
 "зарезима."
 
-#: application/src/Form/SettingForm.php:444
-msgid "reCAPTCHA site key"
-msgstr "Кључ за reCAPTCHA сајт"
+#: application/src/Form/SettingForm.php:477
+#: application/src/ColumnType/Unknown.php:22
+msgid "[Unknown]"
+msgstr ""
 
-#: application/src/Form/SettingForm.php:456
-msgid "reCAPTCHA secret key"
-msgstr "Тајни кључ reCAPTCHA "
+#: application/src/Form/SettingForm.php:484
+msgid "CAPTCHA"
+msgstr ""
+
+#: application/src/Form/SettingForm.php:485
+msgid ""
+"The service used to verify that people submitting public forms are human."
+msgstr ""
 
 #: application/src/Form/ResourceTemplateForm.php:27
 msgid "Suggested class"
@@ -4144,7 +4232,7 @@ msgid ""
 msgstr ""
 
 #: application/src/Form/SiteSettingsForm.php:258
-#: application/src/Form/UserForm.php:263
+#: application/src/Form/UserForm.php:274
 msgid "Item browse defaults"
 msgstr ""
 
@@ -4371,7 +4459,7 @@ msgid "Set owner"
 msgstr ""
 
 #: application/src/Form/ResourceBatchUpdateForm.php:149
-#: application/src/Form/ResourceBatchUpdateForm.php:163
+#: application/src/Form/ResourceBatchUpdateForm.php:164
 #: application/src/Form/UserForm.php:180
 msgid "Select item sets"
 msgstr ""
@@ -4380,29 +4468,29 @@ msgstr ""
 msgid "Add to item sets"
 msgstr ""
 
-#: application/src/Form/ResourceBatchUpdateForm.php:166
+#: application/src/Form/ResourceBatchUpdateForm.php:167
 msgid "Remove from item sets"
 msgstr ""
 
-#: application/src/Form/ResourceBatchUpdateForm.php:177
-#: application/src/Form/ResourceBatchUpdateForm.php:191
+#: application/src/Form/ResourceBatchUpdateForm.php:178
+#: application/src/Form/ResourceBatchUpdateForm.php:192
 #: application/src/Form/UserForm.php:196
 msgid "Select sites"
 msgstr ""
 
-#: application/src/Form/ResourceBatchUpdateForm.php:180
+#: application/src/Form/ResourceBatchUpdateForm.php:181
 msgid "Add to sites"
 msgstr ""
 
-#: application/src/Form/ResourceBatchUpdateForm.php:194
+#: application/src/Form/ResourceBatchUpdateForm.php:195
 msgid "Remove from sites"
 msgstr ""
 
-#: application/src/Form/ResourceBatchUpdateForm.php:204
+#: application/src/Form/ResourceBatchUpdateForm.php:205
 msgid "Clear language"
 msgstr ""
 
-#: application/src/Form/ResourceBatchUpdateForm.php:231
+#: application/src/Form/ResourceBatchUpdateForm.php:232
 msgid "Clear property values"
 msgstr "Очисти вриједости својстава"
 
@@ -4446,31 +4534,39 @@ msgstr ""
 msgid "Site browse columns"
 msgstr ""
 
-#: application/src/Form/UserForm.php:277
+#: application/src/Form/UserForm.php:263
+msgid "User browse columns"
+msgstr ""
+
+#: application/src/Form/UserForm.php:288
 msgid "Item set browse defaults"
 msgstr ""
 
-#: application/src/Form/UserForm.php:291
+#: application/src/Form/UserForm.php:302
 msgid "Media browse defaults"
 msgstr ""
 
-#: application/src/Form/UserForm.php:305
+#: application/src/Form/UserForm.php:316
 msgid "Site browse defaults"
 msgstr ""
 
-#: application/src/Form/UserForm.php:321
+#: application/src/Form/UserForm.php:330
+msgid "User browse defaults"
+msgstr ""
+
+#: application/src/Form/UserForm.php:346
 msgid "Current password"
 msgstr "Тренутна лозинка"
 
-#: application/src/Form/UserForm.php:333
+#: application/src/Form/UserForm.php:358
 msgid "New password"
 msgstr "Нова лозинка"
 
-#: application/src/Form/UserForm.php:334
+#: application/src/Form/UserForm.php:359
 msgid "Confirm new password"
 msgstr "Потврда нове лозинке"
 
-#: application/src/Form/UserForm.php:343
+#: application/src/Form/UserForm.php:368
 msgid "New key label"
 msgstr "Нова кључна ознака"
 
@@ -4653,11 +4749,17 @@ msgstr ""
 msgid "The passwords did not match"
 msgstr "Лозинке нису идентичне"
 
-#: application/src/Form/Element/Recaptcha.php:99
+#: application/src/Form/Element/Repeatable.php:159
+msgid "Select…"
+msgstr ""
+
+#: application/src/Form/Element/Recaptcha.php:102
+#: application/src/Form/Element/Captcha.php:91
 msgid "You must verify that you are human by completing the CAPTCHA."
 msgstr "Морате да потврдите да сте човјек попуњавањем CAPTCHA."
 
-#: application/src/Form/Element/Recaptcha.php:108
+#: application/src/Form/Element/Recaptcha.php:111
+#: application/src/Form/Element/Captcha.php:100
 msgid "Could not verify that you are a human."
 msgstr "Није могуће верификовати да сте човјек."
 
@@ -4749,11 +4851,11 @@ msgstr ""
 msgid "Migration successful"
 msgstr "Миграција успјешна"
 
-#: application/src/Controller/InstallController.php:52
+#: application/src/Controller/InstallController.php:53
 msgid "Installation successful. Please log in."
 msgstr "Инсталације успјешна. Молимо да се пријавите."
 
-#: application/src/Controller/InstallController.php:56
+#: application/src/Controller/InstallController.php:57
 msgid "There were errors during installation."
 msgstr "Догодиле су се грешке приликом инсталације."
 
@@ -4801,56 +4903,56 @@ msgstr "Активација није успјела"
 msgid "Site successfully created"
 msgstr "Сајт успјешно креиран."
 
-#: application/src/Controller/SiteAdmin/IndexController.php:134
+#: application/src/Controller/SiteAdmin/IndexController.php:138
 msgid "Site successfully updated"
 msgstr "Сајт успјешно ажуриран."
 
-#: application/src/Controller/SiteAdmin/IndexController.php:184
+#: application/src/Controller/SiteAdmin/IndexController.php:188
 msgid "Page successfully created"
 msgstr "Страница успјешно креирана"
 
-#: application/src/Controller/SiteAdmin/IndexController.php:213
+#: application/src/Controller/SiteAdmin/IndexController.php:217
 msgid "Homepage"
 msgstr ""
 
-#: application/src/Controller/SiteAdmin/IndexController.php:219
+#: application/src/Controller/SiteAdmin/IndexController.php:223
 msgid "First page in navigation"
 msgstr ""
 
-#: application/src/Controller/SiteAdmin/IndexController.php:235
+#: application/src/Controller/SiteAdmin/IndexController.php:239
 msgid "Navigation successfully updated"
 msgstr "Навигација успјешно ажурирана"
 
-#: application/src/Controller/SiteAdmin/IndexController.php:269
+#: application/src/Controller/SiteAdmin/IndexController.php:277
 msgid ""
 "Item assignment in progress. To see the new item count, refresh the page."
 msgstr ""
 
-#: application/src/Controller/SiteAdmin/IndexController.php:273
+#: application/src/Controller/SiteAdmin/IndexController.php:281
 msgid "Site resources successfully updated"
 msgstr "Ресурси сајта успјешно ажурирани"
 
-#: application/src/Controller/SiteAdmin/IndexController.php:321
+#: application/src/Controller/SiteAdmin/IndexController.php:327
 msgid "User permissions successfully updated"
 msgstr "Корисничке дозволе успјешно ажуриране"
 
-#: application/src/Controller/SiteAdmin/IndexController.php:358
+#: application/src/Controller/SiteAdmin/IndexController.php:362
 msgid "Site theme successfully updated"
 msgstr "Тема сајта успјешно ажурирана"
 
-#: application/src/Controller/SiteAdmin/IndexController.php:433
+#: application/src/Controller/SiteAdmin/IndexController.php:435
 msgid "Theme settings successfully updated"
 msgstr "Подешавања теме успјешно ажурирана"
 
-#: application/src/Controller/SiteAdmin/IndexController.php:473
+#: application/src/Controller/SiteAdmin/IndexController.php:475
 msgid "Theme resource pages successfully updated"
 msgstr ""
 
-#: application/src/Controller/SiteAdmin/IndexController.php:496
+#: application/src/Controller/SiteAdmin/IndexController.php:498
 msgid "Site successfully deleted"
 msgstr "Сајт успјешно обрисан"
 
-#: application/src/Controller/SiteAdmin/IndexController.php:519
+#: application/src/Controller/SiteAdmin/IndexController.php:521
 msgid "site"
 msgstr "сајт"
 
@@ -5036,17 +5138,26 @@ msgstr ""
 msgid "Please review these changes before you accept them."
 msgstr ""
 
-#: application/src/Controller/Admin/VocabularyController.php:192
+#: application/src/Controller/Admin/VocabularyController.php:201
 msgid "Changes to the vocabulary successfully made"
 msgstr ""
 
-#: application/src/Controller/Admin/VocabularyController.php:208
+#: application/src/Controller/Admin/VocabularyController.php:221
 msgid "Vocabulary successfully deleted"
 msgstr "Ријечник је успјешно обрисан"
 
-#: application/src/Controller/Admin/SettingController.php:27
+#: application/src/Controller/Admin/SettingController.php:39
 msgid "Settings successfully updated"
 msgstr "Подешавања успјешно ажурирана"
+
+#: application/src/Controller/Admin/SettingController.php:68
+msgid "CAPTCHA is off because the selected provider is unavailable."
+msgstr ""
+
+#: application/src/Controller/Admin/SettingController.php:74
+#, php-format
+msgid "CAPTCHA is off because %s is missing required settings."
+msgstr ""
 
 #: application/src/Controller/Admin/MediaController.php:66
 msgid "Media successfully updated"
@@ -5219,27 +5330,39 @@ msgid "The prefix \"%s\" is reserved."
 msgstr "Префкс \"%s\" је резервисан."
 
 #: application/src/Api/Adapter/VocabularyAdapter.php:227
-#: application/src/Api/Adapter/PropertyAdapter.php:206
+#: application/src/Api/Adapter/PropertyAdapter.php:225
 #: application/src/Api/Adapter/ResourceTemplateAdapter.php:98
-#: application/src/Api/Adapter/ResourceClassAdapter.php:197
+#: application/src/Api/Adapter/ResourceClassAdapter.php:216
 msgid "The label cannot be empty."
 msgstr "Етикета не може бити празна."
 
 #: application/src/Api/Adapter/VocabularyAdapter.php:235
 #: application/src/Api/Adapter/VocabularyAdapter.php:248
-#: application/src/Api/Adapter/PropertyAdapter.php:219
-#: application/src/Api/Adapter/ResourceClassAdapter.php:210
+#: application/src/Api/Adapter/PropertyAdapter.php:243
+#: application/src/Api/Adapter/ResourceClassAdapter.php:234
 #, php-format
 msgid "The local name \"%s\" is already taken."
 msgstr "Локакни назив \"%s\" је заузет."
 
-#: application/src/Api/Adapter/PropertyAdapter.php:201
-#: application/src/Api/Adapter/ResourceClassAdapter.php:192
+#: application/src/Api/Adapter/PropertyAdapter.php:214
+#: application/src/Api/Adapter/ResourceClassAdapter.php:205
 msgid "The local name cannot be empty."
 msgstr "Локални назив не може бити празан."
 
-#: application/src/Api/Adapter/PropertyAdapter.php:225
-#: application/src/Api/Adapter/ResourceClassAdapter.php:216
+#: application/src/Api/Adapter/PropertyAdapter.php:217
+#: application/src/Api/Adapter/ResourceClassAdapter.php:208
+#, php-format
+msgid "The local name cannot be longer than %s characters."
+msgstr ""
+
+#: application/src/Api/Adapter/PropertyAdapter.php:228
+#: application/src/Api/Adapter/ResourceClassAdapter.php:219
+#, php-format
+msgid "The label cannot be longer than %s characters."
+msgstr ""
+
+#: application/src/Api/Adapter/PropertyAdapter.php:249
+#: application/src/Api/Adapter/ResourceClassAdapter.php:240
 msgid "A vocabulary must be set."
 msgstr "Ријечник мора бити постављен."
 
@@ -5251,20 +5374,28 @@ msgstr "Скуп објеката мора бити низ"
 msgid "Media must be an array"
 msgstr "Медија мора бити низ"
 
-#: application/src/Api/Adapter/UserAdapter.php:130
+#: application/src/Api/Adapter/ItemAdapter.php:187
+msgid "Primary media must belong to this item."
+msgstr ""
+
+#: application/src/Api/Adapter/ItemAdapter.php:319
+msgid "Media must belong to this item."
+msgstr ""
+
+#: application/src/Api/Adapter/UserAdapter.php:131
 msgid "The name cannot be empty."
 msgstr "Име не може бити празно."
 
-#: application/src/Api/Adapter/UserAdapter.php:140
+#: application/src/Api/Adapter/UserAdapter.php:141
 #, php-format
 msgid "The email %s is already taken."
 msgstr "Имејл %s је већ заузет."
 
-#: application/src/Api/Adapter/UserAdapter.php:146
+#: application/src/Api/Adapter/UserAdapter.php:147
 msgid "Users must have a role."
 msgstr "Корисник мора имати улогу."
 
-#: application/src/Api/Adapter/UserAdapter.php:179
+#: application/src/Api/Adapter/UserAdapter.php:180
 #, php-format
 msgid "The current user #%d was removed from the batch process."
 msgstr ""
@@ -5277,7 +5408,7 @@ msgstr ""
 msgid "Media must set a valid ingester."
 msgstr ""
 
-#: application/src/Api/Adapter/MediaAdapter.php:180
+#: application/src/Api/Adapter/MediaAdapter.php:181
 msgid "Media must belong to an item."
 msgstr ""
 
@@ -5396,10 +5527,6 @@ msgstr ""
 msgid "Is public"
 msgstr ""
 
-#: application/src/ColumnType/Unknown.php:22
-msgid "[Unknown]"
-msgstr ""
-
 #: application/src/ColumnType/Unknown.php:40
 msgid "Unknown column data"
 msgstr ""
@@ -5427,6 +5554,64 @@ msgstr "stopped"
 #: application/src/Entity/Job.php:28
 msgid "error"
 msgstr "грешка"
+
+#: application/src/Captcha/Turnstile.php:8
+msgid "Cloudflare Turnstile"
+msgstr ""
+
+#: application/src/Captcha/Turnstile.php:28
+msgid "Turnstile site key"
+msgstr ""
+
+#: application/src/Captcha/Turnstile.php:33
+msgid "Turnstile secret key"
+msgstr ""
+
+#: application/src/Captcha/RecaptchaV2.php:17
+msgid "reCAPTCHA v2 (checkbox)"
+msgstr ""
+
+#: application/src/Captcha/RecaptchaV2.php:46
+msgid "reCAPTCHA site key"
+msgstr "Кључ за reCAPTCHA сајт"
+
+#: application/src/Captcha/RecaptchaV2.php:51
+msgid "reCAPTCHA secret key"
+msgstr "Тајни кључ reCAPTCHA "
+
+#: application/src/Captcha/Hcaptcha.php:8
+msgid "hCaptcha"
+msgstr ""
+
+#: application/src/Captcha/Hcaptcha.php:28
+msgid "hCaptcha site key"
+msgstr ""
+
+#: application/src/Captcha/Hcaptcha.php:33
+msgid "hCaptcha secret key"
+msgstr ""
+
+#: application/src/Captcha/RecaptchaV3.php:28
+msgid "reCAPTCHA v3 (score-based)"
+msgstr ""
+
+#: application/src/Captcha/RecaptchaV3.php:50
+msgid "reCAPTCHA v3 score threshold"
+msgstr ""
+
+#: application/src/Captcha/RecaptchaV3.php:51
+msgid ""
+"reCAPTCHA v3 scores each submission from 0.0 (likely a bot) to 1.0 (likely a"
+" human). Submissions that score below this threshold are rejected."
+msgstr ""
+
+#: application/src/Captcha/RecaptchaV3.php:106
+msgid "reCAPTCHA v3 site key"
+msgstr ""
+
+#: application/src/Captcha/RecaptchaV3.php:111
+msgid "reCAPTCHA v3 secret key"
+msgstr ""
 
 #: application/src/Media/Ingester/Url.php:80
 msgid "A URL to the media."
@@ -5459,27 +5644,27 @@ msgstr "oEmbed URL"
 msgid "URL for the media to embed."
 msgstr "URL за уградњу медије."
 
-#: application/src/Media/Ingester/IIIF.php:33
+#: application/src/Media/Ingester/IIIF.php:39
 #: application/src/Site/BlockLayout/IiifImage.php:21
 msgid "IIIF image"
 msgstr "IIIF слика"
 
-#: application/src/Media/Ingester/IIIF.php:107
+#: application/src/Media/Ingester/IIIF.php:139
 msgid "IIIF image URL"
 msgstr "URL IIIF слике"
 
-#: application/src/Media/Ingester/IIIF.php:108
+#: application/src/Media/Ingester/IIIF.php:140
 msgid ""
 "Enter the URL to a IIIF image information file (ending with /info.json)."
 msgstr ""
 
 #: application/src/Media/Ingester/Html.php:36
-#: application/src/Media/Ingester/Html.php:79
+#: application/src/Media/Ingester/Html.php:76
 #: application/src/Site/BlockLayout/Html.php:28
 msgid "HTML"
 msgstr "HTML"
 
-#: application/src/Media/Ingester/Html.php:80
+#: application/src/Media/Ingester/Html.php:77
 msgid "HTML or plain text."
 msgstr "HTML или обичан текст."
 
@@ -5551,15 +5736,15 @@ msgstr ""
 msgid "Relevance"
 msgstr ""
 
-#: application/src/View/Helper/Browse.php:164
+#: application/src/View/Helper/Browse.php:224
 msgid "Add a column…"
 msgstr ""
 
-#: application/src/View/Helper/Browse.php:183
+#: application/src/View/Helper/Browse.php:243
 msgid "Column type"
 msgstr ""
 
-#: application/src/View/Helper/Browse.php:194
+#: application/src/View/Helper/Browse.php:254
 msgid "Header"
 msgstr ""
 
@@ -5823,7 +6008,7 @@ msgstr "Прилагођени URL"
 msgid "Browse item sets"
 msgstr "Прегледајте скупове објеката"
 
-#: application/src/Mvc/MvcListeners.php:350
+#: application/src/Mvc/MvcListeners.php:366
 #, php-format
 msgid "The current theme is not active. Its current state is \"%s\"."
 msgstr ""

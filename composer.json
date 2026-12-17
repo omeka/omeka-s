@@ -48,7 +48,7 @@
         "omeka/sanimal-mime": "^2.12.0",
         "omeka/sanimal-mvc": "^3.8.1",
         "omeka/composer-addon-installer": "*",
-        "omeka-s-themes/default": "dev-develop",
+        "omeka-s-themes/default": "^1.9.4",
         "beberlei/doctrineextensions": "^1.0",
         "fileeye/pel": "^0.12.0",
         "symfony/console": "^6.4",

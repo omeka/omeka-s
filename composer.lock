@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "65d46ff518072ec3cdb4704c69a9da90",
+    "content-hash": "64bd3083afc5d98e88dc3306c80fbbdd",
     "packages": [
         {
             "name": "beberlei/doctrineextensions",
@@ -3807,28 +3807,27 @@
         },
         {
             "name": "omeka-s-themes/default",
-            "version": "dev-develop",
+            "version": "v1.9.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/omeka-s-themes/default.git",
-                "reference": "aab30d17b2f3a056b2ad699b4b38c0c7ce881d0c"
+                "reference": "ab2696211ef8a18e421fd09ed3a41b2a67c48330"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/omeka-s-themes/default/zipball/aab30d17b2f3a056b2ad699b4b38c0c7ce881d0c",
-                "reference": "aab30d17b2f3a056b2ad699b4b38c0c7ce881d0c",
+                "url": "https://api.github.com/repos/omeka-s-themes/default/zipball/ab2696211ef8a18e421fd09ed3a41b2a67c48330",
+                "reference": "ab2696211ef8a18e421fd09ed3a41b2a67c48330",
                 "shasum": ""
             },
             "require": {
                 "omeka/omeka-s": "*"
             },
-            "default-branch": true,
             "type": "omeka-s-theme",
             "support": {
-                "source": "https://github.com/omeka-s-themes/default/tree/v1.9.3",
+                "source": "https://github.com/omeka-s-themes/default/tree/v1.9.4",
                 "issues": "https://github.com/omeka-s-themes/default/issues"
             },
-            "time": "2026-06-18T16:31:12+00:00"
+            "time": "2026-12-17T19:42:37+00:00"
         },
         {
             "name": "omeka/composer-addon-installer",
@@ -9593,7 +9592,6 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
-        "omeka-s-themes/default": 20,
         "zerocrates/extract-tagged-strings": 20
     },
     "prefer-stable": false,

@@ -39,7 +39,7 @@ class ResourceTitleHydrator
     {
         $criteria = Criteria::create()
             ->where(Criteria::expr()->eq('property', $titleProperty))
-            ->andWhere(Criteria::expr()->eq('isPublic', 1))
+            ->andWhere(Criteria::expr()->eq('isPublic', true))
             ->andWhere(Criteria::expr()->neq('value', null))
             ->andWhere(Criteria::expr()->neq('value', ''))
             ->setMaxResults(1);

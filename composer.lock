@@ -1370,16 +1370,16 @@
         },
         {
             "name": "laminas/laminas-authentication",
-            "version": "2.20.0",
+            "version": "2.20.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laminas/laminas-authentication.git",
-                "reference": "c988c726da63662b946b7010d83a6f5cde3978e1"
+                "reference": "3b7c782f165fcd3bec436572193d6a1bc74ada24"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laminas/laminas-authentication/zipball/c988c726da63662b946b7010d83a6f5cde3978e1",
-                "reference": "c988c726da63662b946b7010d83a6f5cde3978e1",
+                "url": "https://api.github.com/repos/laminas/laminas-authentication/zipball/3b7c782f165fcd3bec436572193d6a1bc74ada24",
+                "reference": "3b7c782f165fcd3bec436572193d6a1bc74ada24",
                 "shasum": ""
             },
             "require": {
@@ -1441,8 +1441,8 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-11-10T04:07:00+00:00",
-            "published-time": "2026-11-23T10:11:28+00:00"
+            "time": "2026-12-18T15:30:04+00:00",
+            "published-time": "2026-12-18T15:40:43+00:00"
         },
         {
             "name": "laminas/laminas-dom",

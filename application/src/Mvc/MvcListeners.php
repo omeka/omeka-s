@@ -515,7 +515,12 @@ class MvcListeners extends AbstractListenerAggregate
                 $action,
                 $controller
             );
-            throw new Exception\PermissionDeniedException($message);
+            // Authorization runs before the controller dispatcher's exception handler.
+            $event->setError(LaminasApplication::ERROR_EXCEPTION);
+            $event->setParam('exception', new Exception\PermissionDeniedException($message));
+            $event->setName(MvcEvent::EVENT_DISPATCH_ERROR);
+            $event->getApplication()->getEventManager()->triggerEvent($event);
+            $event->stopPropagation(true);
         }
     }
 }

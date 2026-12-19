@@ -7,7 +7,7 @@
         "php": ">=8.2",
         "ext-fileinfo": "*",
         "ext-mbstring": "*",
-        "ext-pdo_mysql": "*",
+        "ext-PDO": "*",
         "ext-xml": "*",
         "doctrine/orm": "^2.11.2",
         "doctrine/annotations": "^1.14.1",
@@ -53,6 +53,10 @@
         "fileeye/pel": "^0.12.0",
         "symfony/console": "^6.4",
         "symfony/http-foundation": "^6.4"
+    },
+    "suggest": {
+        "ext-pdo_mysql": "Required for MySQL/MariaDB database support",
+        "ext-pdo_sqlite": "Required for SQLite database support"
     },
     "require-dev": {
         "phpunit/phpunit": "^9",

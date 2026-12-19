@@ -118,7 +118,9 @@ $this->trigger('view.layout');
         </div>
         <footer>
             <p class="site-version"><a href="https://omeka.org/s"><?php echo $translate('Omeka S'); ?></a> <span class="version-number"><?php echo sprintf($translate('version %s'), Omeka\Module::VERSION)?></span></p>
-            <a href="<?php echo $this->url('admin/default', ['controller' => 'system-info']); ?>"><?php echo $translate('System information'); ?></a>
+            <?php if ($this->userIsAllowed('Omeka\Controller\Admin\SystemInfo', 'browse')): ?>
+                <a href="<?php echo $this->url('admin/default', ['controller' => 'system-info']); ?>"><?php echo $translate('System information'); ?></a>
+            <?php endif; ?>
             <a href="https://omeka.org/s/docs/user-manual"><?php echo $translate('User manual'); ?></a>
             <a href="https://forum.omeka.org/"><?php echo $translate('Support forums'); ?></a>
         </footer>

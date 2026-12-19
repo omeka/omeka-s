@@ -3,6 +3,7 @@
 $config = new PhpCsFixer\Config();
 return $config
     ->setUsingCache(true)
+    ->setUnsupportedPhpVersionAllowed(true)
     ->setRules([
         '@PSR2' => true,
         'array_indentation' => true,
@@ -50,6 +51,7 @@ return $config
             ->exclude('application/data/doctrine-proxies')
             ->exclude('application/data/media-types')
             ->exclude('application/data/overrides')
+            ->exclude('application/test/overrides')
             ->exclude('config')
             ->exclude('files')
             ->exclude('modules')

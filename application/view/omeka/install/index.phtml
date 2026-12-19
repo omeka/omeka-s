@@ -17,10 +17,12 @@ $form->setAttribute('method', 'post');
         <li><?php echo $this->escapeHtml($this->translate($error)); ?></li>
     <?php endforeach; ?>
 </ul>
-<?php else: ?>
-<?php echo $this->form()->openTag($form); ?>
-<?php echo $this->formCollection($form->get('user')); ?>
-<?php echo $this->formCollection($form->get('settings')); ?>
-<?php echo $this->formRow($form->get('submit')); ?>
-<?php echo $this->form()->closeTag(); ?>
-<?php endif; ?>
+<?php
+else:
+    $form->get('settings')->get('server_url')->setValue($this->serverUrl());
+    echo $this->form()->openTag($form);
+    echo $this->formCollection($form->get('user'));
+    echo $this->formCollection($form->get('settings'));
+    echo $this->formRow($form->get('submit'));
+    echo $this->form()->closeTag();
+endif;

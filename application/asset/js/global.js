@@ -236,6 +236,10 @@ var Omeka = {
             table.children('.resource-rows').append(tableRow);
             table.removeClass('empty').trigger('appendRow');
             updateResourceCount(id);
+            var tablesaw = table.data("tablesaw");
+            if (tablesaw) {
+                tablesaw.refresh();
+            }
         }
 
         var updateResourceCount = function(id) {

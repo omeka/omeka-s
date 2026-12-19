@@ -1,6 +1,7 @@
 /.ant-targets-build.xml
 /.htaccess
 /.php_cs.cache
+/.php-cs-fixer.cache
 /build/
 /config/local.config.php
 /config/database.ini

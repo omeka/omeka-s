@@ -55,7 +55,7 @@ class SystemInfoController extends AbstractActionController
 
     protected function getSystemInfo()
     {
-        $conn = $this->connection->getNativeConnection();
+        $conn = $this->connection->getWrappedConnection();
         $isSqlite = ConnectionFactory::isSqlite($this->connection);
 
         $extensions = get_loaded_extensions();

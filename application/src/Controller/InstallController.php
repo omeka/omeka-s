@@ -45,6 +45,7 @@ class InstallController extends AbstractActionController
                         'installation_title' => $data['settings']['installation_title'],
                         'time_zone' => $data['settings']['time_zone'],
                         'locale' => $data['settings']['locale'],
+                        'server_url' => $data['settings']['server_url'],
                     ]
                 );
                 if ($this->installer->install()) {

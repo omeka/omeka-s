@@ -10,3 +10,9 @@
     @import "tablet";
     @import "tablesaw";
 }
+
+@media screen and (width > 640px) {
+    .mobile-only {
+        display: none !important;
+    }
+}

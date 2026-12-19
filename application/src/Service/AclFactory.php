@@ -8,6 +8,7 @@ use Omeka\Permissions\Acl;
 use Omeka\Permissions\Assertion\AssertionNegation;
 use Omeka\Permissions\Assertion\HasSitePermissionAssertion;
 use Omeka\Permissions\Assertion\IsSelfAssertion;
+use Omeka\Permissions\Assertion\ItemSetIsOpenAssertion;
 use Omeka\Permissions\Assertion\OwnsEntityAssertion;
 use Omeka\Permissions\Assertion\OwnsVocabularyAssertion;
 use Omeka\Permissions\Assertion\SiteIsPublicAssertion;
@@ -304,6 +305,19 @@ class AclFactory implements FactoryInterface
             [
                 'read',
             ]
+        );
+
+        // A user can assign items to an item set that is open or their own.
+        // ItemSetAdapter::buildQuery() states the same rule for "is_open".
+        $canAssignItemsAssertion = $this->aggregate([
+            new OwnsEntityAssertion,
+            new ItemSetIsOpenAssertion,
+        ], AssertionAggregate::MODE_AT_LEAST_ONE);
+        $acl->allow(
+            null,
+            'Omeka\Entity\ItemSet',
+            'can-assign-items',
+            $canAssignItemsAssertion
         );
     }
 

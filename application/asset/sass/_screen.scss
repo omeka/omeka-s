@@ -78,6 +78,10 @@ body {
     height: 100%;
 }
 
+html {
+    scroll-padding-top: 2.5 * $spacing-large;
+}
+
 body {
     font-family: "Lato", sans-serif;
     font-size: $base-font-size;
@@ -545,10 +549,6 @@ body {
     display: flex;
 }
 
-.mobile-only {
-    display: none;
-}
-
 .sr-only {
     left: -9999px;
 }
@@ -825,6 +825,7 @@ header {
 }
 
 #user {
+    font-size: .75 * $base-font-size;
     color: #fff;
     padding-top: $spacing-medium;
     margin-bottom: -($spacing-small);
@@ -839,15 +840,11 @@ header {
 }
 
 #user .user-id {
-    text-transform: uppercase;
-    font-size: .75 * $base-font-size;
     margin-right: auto;
 }
 
 #user .user-id a.button {
     display: inline-block;
-    font-size: .75 * $base-font-size;
-    text-transform: none;
     margin-bottom: 0;
     background-color: darken($blue, 15%);
     padding: 0 $spacing-small;
@@ -880,7 +877,6 @@ header {
 }
 
 #user .logout {
-    font-size: .75 * $base-font-size;
     padding: 0 $spacing-small;
     background-color: darken($blue, 15%);
     border-radius: 3px;
@@ -1430,7 +1426,7 @@ div[role="main"] {
     justify-content: space-between;
     flex-wrap: wrap;
     font-size: .8175 * $base-font-size;
-    min-width: max-content;
+    clear: both;
 }
 
 .sites.pages.browse .browse-controls {
@@ -1892,6 +1888,10 @@ fieldset.section > legend {
     .active a {
         font-weight: bold;
         border-bottom-color: #fff;
+    }
+
+    & ~ .section {
+        scroll-margin-top: 1.75 * $spacing-large + $spacing-medium;
     }
 }
 

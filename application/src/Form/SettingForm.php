@@ -6,6 +6,7 @@ use Omeka\Captcha\Manager as CaptchaManager;
 use Omeka\Form\Element\ArrayTextarea;
 use Omeka\Form\Element\PropertySelect;
 use Omeka\Form\Element\RestoreTextarea;
+use Omeka\Form\Element\ServerUrl;
 use Omeka\Form\Element\SiteSelect;
 use Omeka\Settings\Settings;
 use Laminas\Form\Form;
@@ -167,7 +168,7 @@ class SettingForm extends Form implements EventManagerAwareInterface
 
         $this->add([
             'name' => 'server_url',
-            'type' => 'Url',
+            'type' => ServerUrl::class,
             'options' => [
                 'element_group' => 'general',
                 'label' => 'Server URL', // @translate
@@ -559,28 +560,6 @@ class SettingForm extends Form implements EventManagerAwareInterface
                             $extensions = array_filter($extensions); // remove empty
                             $extensions = array_unique($extensions); // remove duplicate
                             return $extensions;
-                        },
-                    ],
-                ],
-            ],
-        ]);
-        $inputFilter->add([
-            'name' => 'server_url',
-            'required' => false,
-            'filters' => [
-                [
-                    'name' => 'callback',
-                    'options' => [
-                        'callback' => function ($serverUrl) {
-                            $parts = parse_url($serverUrl);
-                            if (!isset($parts['scheme'], $parts['host'])) {
-                                return '';
-                            }
-                            $url = "{$parts['scheme']}://{$parts['host']}";
-                            if (isset($parts['port'])) {
-                                $url .= ":{$parts['port']}";
-                            }
-                            return $url;
                         },
                     ],
                 ],

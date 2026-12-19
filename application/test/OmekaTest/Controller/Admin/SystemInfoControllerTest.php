@@ -51,12 +51,54 @@ class SystemInfoControllerTest extends AbstractHttpControllerTestCase
     public function testSystemInfoAccess($role, $allowed)
     {
         $this->signIn($role);
+        $this->requestSystemInfo('/admin/system-info');
+        $this->assertQueryCount('#system-info-table', $allowed ? 1 : 0);
+        if ($allowed) {
+            $this->assertResponseStatusCode(200);
+            $this->assertStringContainsString('Memory Limit', $this->getResponse()->getContent());
+        } else {
+            $this->assertForbiddenResponse();
+        }
+    }
+
+    public static function deniedVersionRequests()
+    {
+        foreach (self::roles() as [$role, $allowed]) {
+            if (!$allowed) {
+                yield [$role, 'get-php-version'];
+                yield [$role, 'get-imagemagick-version'];
+            }
+        }
+    }
+
+    /**
+     * @dataProvider deniedVersionRequests
+     */
+    public function testVersionAccessDenied($role, $action)
+    {
+        $this->signIn($role);
+        $this->requestSystemInfo('/admin/system-info/' . $action);
+        $this->assertForbiddenResponse();
+    }
+
+    protected function requestSystemInfo($path)
+    {
         try {
-            $this->dispatch('/admin/system-info');
+            $this->dispatch($path);
         } catch (PermissionDeniedException $e) {
             // The test framework rethrows the exception behind the 403 response.
         }
-        $this->assertResponseStatusCode($allowed ? 200 : 403);
+    }
+
+    protected function assertForbiddenResponse()
+    {
+        $this->assertResponseStatusCode(403);
+        $body = $this->getResponse()->getContent();
+        $this->assertStringContainsString('Forbidden', $body);
+        $this->assertStringNotContainsString('Memory Limit', $body);
+        $this->assertStringNotContainsString('Server Version', $body);
+        $this->assertStringNotContainsString('PHP ' . PHP_VERSION, $body);
+        $this->assertStringNotContainsString('Version: ImageMagick', $body);
     }
 
     /**

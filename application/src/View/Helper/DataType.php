@@ -77,7 +77,7 @@ class DataType extends AbstractHelper
         }
         // Always put data types not organized in option groups before data
         // types organized within option groups.
-        $valueOptions = array_merge($valueOptions, $optgroupOptions);
+        $valueOptions = $this->mergeOptgroups($valueOptions, $optgroupOptions);
 
         $element = new Select($name);
         $element->setEmptyOption($options['empty_option'] ?? '')
@@ -169,7 +169,7 @@ class DataType extends AbstractHelper
             }
         }
         $element = new Select($name);
-        $element->setValueOptions(array_merge($options, $optgroupOptions))
+        $element->setValueOptions($this->mergeOptgroups($options, $optgroupOptions))
             ->setAttributes($attributes);
         return $this->getView()->formSelect($element);
     }
@@ -183,5 +183,19 @@ class DataType extends AbstractHelper
             $templates[$dataTypeName] = $template;
         }
         return $templates;
+    }
+
+    /**
+     * Merge option groups, appending the options of a same group.
+     */
+    protected function mergeOptgroups(array $options, array $optgroupOptions): array
+    {
+        foreach ($optgroupOptions as $optgroupKey => $optgroup) {
+            if (isset($options[$optgroupKey]['options'])) {
+                $options[$optgroupKey]['options'] += $optgroup['options'];
+                unset($optgroupOptions[$optgroupKey]);
+            }
+        }
+        return array_merge($options, $optgroupOptions);
     }
 }

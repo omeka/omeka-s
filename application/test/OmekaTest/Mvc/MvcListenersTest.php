@@ -28,6 +28,56 @@ class MvcListenersTest extends TestCase
         $this->assertInstanceOf('Laminas\Http\PhpEnvironment\Response', $return);
     }
 
+    public function testAuthorizeUserAgainstControllerDenied()
+    {
+        $acl = $this->getMockBuilder('Omeka\\Permissions\\Acl')
+            ->disableOriginalConstructor()
+            ->getMock();
+        $acl->expects($this->once())
+            ->method('userIsAllowed')
+            ->with($this->equalTo('Omeka\\Controller\\Admin\\Setting'), $this->equalTo('browse'))
+            ->will($this->returnValue(false));
+
+        $translator = $this->createMock('Laminas\\I18n\\Translator\\TranslatorInterface');
+        $translator->expects($this->any())
+            ->method('translate')
+            ->will($this->returnArgument(0));
+
+        $events = $this->createMock('Laminas\\EventManager\\EventManagerInterface');
+        $events->expects($this->once())
+            ->method('triggerEvent')
+            ->with($this->callback(function ($event) {
+                return $event->getName() === \Laminas\Mvc\MvcEvent::EVENT_DISPATCH_ERROR
+                    && $event->getError() === \Laminas\Mvc\Application::ERROR_EXCEPTION
+                    && $event->getParam('exception') instanceof \Omeka\Mvc\Exception\PermissionDeniedException;
+            }));
+
+        $application = $this->getMockBuilder('Laminas\\Mvc\\Application')
+            ->disableOriginalConstructor()
+            ->getMock();
+        $application->expects($this->any())
+            ->method('getServiceManager')
+            ->will($this->returnValue($this->getServiceManager([
+                'MvcTranslator' => $translator,
+                'Omeka\\Acl' => $acl,
+            ])));
+        $application->expects($this->any())
+            ->method('getEventManager')
+            ->will($this->returnValue($events));
+
+        $event = new \Laminas\Mvc\MvcEvent;
+        $event->setApplication($application);
+        $event->setRouteMatch(new \Laminas\Router\RouteMatch([
+            'controller' => 'Omeka\\Controller\\Admin\\Setting',
+            'action' => 'browse',
+        ]));
+
+        $this->mvcListeners->authorizeUserAgainstController($event);
+
+        // The denied controller must not be dispatched after this listener.
+        $this->assertTrue($event->propagationIsStopped());
+    }
+
     /**
      * @dataProvider apiKeyProvider
      */

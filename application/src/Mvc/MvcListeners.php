@@ -515,7 +515,18 @@ class MvcListeners extends AbstractListenerAggregate
                 $action,
                 $controller
             );
-            throw new Exception\PermissionDeniedException($message);
+            // This listener runs on EVENT_DISPATCH, before the controller
+            // is dispatched, so throwing here bypasses the dispatch error
+            // handling that maps PermissionDeniedException to a 403 page
+            // and the exception reaches the top-level handler as a 500.
+            // Route it through EVENT_DISPATCH_ERROR instead, as
+            // prepareSite() does, and stop the dispatch so the denied
+            // controller never runs.
+            $event->setError(LaminasApplication::ERROR_EXCEPTION);
+            $event->setParam('exception', new Exception\PermissionDeniedException($message));
+            $event->setName(MvcEvent::EVENT_DISPATCH_ERROR);
+            $event->getApplication()->getEventManager()->triggerEvent($event);
+            $event->stopPropagation(true);
         }
     }
 }
